@@ -325,6 +325,12 @@ public class ModModelProvider extends ModelProvider {
         generateSimpleFlatItem(blockModels,ModItems.BURNT_MALLARD_HEAD_MEAT.get(),FolderType.MEAT);
 
         blockModels.registerSimpleFlatItemModel(ModItems.MALLARD_SPAWN_EGG.get());
+
+        generateSimpleFlatItem(blockModels,ModItems.RAW_SHARK_MEAT.get(),FolderType.MEAT);
+        generateSimpleFlatItem(blockModels,ModItems.COOKED_SHARK_MEAT.get(),FolderType.MEAT);
+        generateSimpleFlatItem(blockModels,ModItems.BURNT_SHARK_MEAT.get(),FolderType.MEAT);
+
+        generateSimpleFlatItem(blockModels,ModItems.SHARK_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
     }
 
     public enum FolderType{
@@ -336,7 +342,8 @@ public class ModModelProvider extends ModelProvider {
         ARMOR("armor/"),
         TOOLS("tools/"),
         LARGE_FURNACE("large_furnace"),
-        MEAT("meat/");
+        MEAT("meat/"),
+        SPAWN_EGG("spawn_egg/")
         ;
         String path;
         FolderType(String path) {

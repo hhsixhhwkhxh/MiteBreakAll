@@ -3,10 +3,7 @@ package hhsixhhwkhxh.mite;
 import hhsixhhwkhxh.mite.datacomponent.DeprecatedMarker;
 import hhsixhhwkhxh.mite.datacomponent.ModDataComponents;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
-import hhsixhhwkhxh.mite.entity.renderer.BrownBearRenderer;
-import hhsixhhwkhxh.mite.entity.renderer.CougarRenderer;
-import hhsixhhwkhxh.mite.entity.renderer.ElephantRenderer;
-import hhsixhhwkhxh.mite.entity.renderer.MallardRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.*;
 import hhsixhhwkhxh.mite.packet.ModClientPayloadHandler;
 import hhsixhhwkhxh.mite.packet.ClientboundSetVitalStatMaxValuePacket;
 import hhsixhhwkhxh.mite.packet.ClientboundSetWaterLevelPacket;
@@ -82,6 +79,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.ELEPHANT.get(), ElephantRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.COUGAR.get(), CougarRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MALLARD.get(), MallardRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.SHARK.get(), SharkRender::new);
     }
 
 }

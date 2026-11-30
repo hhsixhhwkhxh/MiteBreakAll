@@ -26,6 +26,7 @@ public class ElephantRenderer extends AgeableMobRenderer<Elephant, ElephantRende
         return new ElephantRenderState();
     }
 
+    @Override
     public void extractRenderState(@NotNull Elephant elephant, @NotNull ElephantRenderState renderState, float partialTick) {
         super.extractRenderState(elephant, renderState, partialTick);
         renderState.isAngry = elephant.isAngry();

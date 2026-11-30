@@ -16,6 +16,8 @@ public class ModModelLayers {
 
     public static final ModelLayerLocation MALLARD = register("mallard");
 
+    public static final ModelLayerLocation SHARK = register("shark");
+
     private static ModelLayerLocation register(String path){
         return new ModelLayerLocation(
                 ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, path),

@@ -268,6 +268,16 @@ public class ModCreativeModeTabs {
             output.accept(ModItems.BURNT_LION_MEAT);
             output.accept(ModItems.COUGAR_SPAWN_EGG);
 
+            output.accept(ModItems.RAW_MALLARD_MEAT);
+            output.accept(ModItems.COOKED_MALLARD_MEAT);
+            output.accept(ModItems.BURNT_MALLARD_MEAT);
+            output.accept(ModItems.MALLARD_SPAWN_EGG);
+
+            output.accept(ModItems.RAW_SHARK_MEAT);
+            output.accept(ModItems.COOKED_SHARK_MEAT);
+            output.accept(ModItems.BURNT_SHARK_MEAT);
+            output.accept(ModItems.SHARK_SPAWN_EGG);
+
         }).build();
     });
 

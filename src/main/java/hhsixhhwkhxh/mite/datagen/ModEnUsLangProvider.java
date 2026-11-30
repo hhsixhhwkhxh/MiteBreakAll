@@ -310,5 +310,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModItems.MALLARD_SPAWN_EGG.get(), "Mallard Spawn Egg");
 
+        add(ModEntityTypes.SHARK.get(),"Shark");
+        add(ModItems.RAW_SHARK_MEAT.get(), "Shark Meat");
+        add(ModItems.COOKED_SHARK_MEAT.get(), "Cooked Shark Meat");
+        add(ModItems.BURNT_SHARK_MEAT.get(), "Burnt Shark Meat");
+        add(ModItems.SHARK_SPAWN_EGG.get(), "Shark Spawn Egg");
     }
 }

@@ -327,6 +327,25 @@ public class ModItems {
 
     public static final DeferredItem<Item> MALLARD_SPAWN_EGG = ITEMS.registerItem("mallard_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.MALLARD.get(), properties));
 
+    public static final DeferredItem<Item> RAW_SHARK_MEAT = ITEMS.registerItem("raw_shark_meat",Item::new,new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.25F).build()));
+
+    public static final DeferredItem<Item> COOKED_SHARK_MEAT = ITEMS.registerItem("cooked_shark_meat",Item::new,new Item.Properties().food(
+            new FoodProperties.Builder().nutrition(12).saturationModifier(0.5F).build(),
+            defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(MobEffects.SPEED, 600, 0), 1.0F)
+                    )
+                    .build()
+    ));
+    public static final DeferredItem<Item> BURNT_SHARK_MEAT = ITEMS.registerItem("burnt_shark_meat",Item::new,new Item.Properties().food(
+            new FoodProperties.Builder().nutrition(1).saturationModifier(0.5F).build(),
+            defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(MobEffects.POISON, 200, 0), 0.8F)
+                    )
+                    .build()
+    ));
+
+    public static final DeferredItem<Item> SHARK_SPAWN_EGG = ITEMS.registerItem("shark_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SHARK.get(), properties));
+
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(
             Map.entry(Items.WOODEN_SHOVEL,

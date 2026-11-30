@@ -227,7 +227,7 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.ELEPHANT.get(), Elephant.createAttributes().build());
         event.put(ModEntityTypes.COUGAR.get(), Cougar.createAttributes().build());
         event.put(ModEntityTypes.MALLARD.get(), Mallard.createAttributes().build());
-
+        event.put(ModEntityTypes.SHARK.get(), Shark.createAttributes().build());
     }
 
 
@@ -264,6 +264,11 @@ public class MiteBreakAll {
         event.registerLayerDefinition(
                 ModModelLayers.MALLARD,
                 ()->LayerDefinition.create(MallardModel.createMeshDefinition(), 32, 32)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.SHARK,
+                ()->LayerDefinition.create(SharkModel.createMeshDefinition(), 256, 256)
         );
 
     }

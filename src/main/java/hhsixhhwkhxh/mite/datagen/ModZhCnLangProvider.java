@@ -304,10 +304,16 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.RAW_MALLARD_HEAD_MEAT.get(), "绿色鸭头");
         add(ModItems.COOKED_MALLARD_HEAD_MEAT.get(), "熟鸭头");
         add(ModItems.BURNT_MALLARD_HEAD_MEAT.get(), "烧糊的鸭头");
-        add(ModItems.RAW_MALLARD_MEAT.get(), "鸭肉");
+        add(ModItems.RAW_MALLARD_MEAT.get(), "生鸭肉");
         add(ModItems.COOKED_MALLARD_MEAT.get(), "熟鸭肉");
         add(ModItems.BURNT_MALLARD_MEAT.get(), "烧糊的鸭肉");
 
         add(ModItems.MALLARD_SPAWN_EGG.get(), "绿头鸭刷怪蛋");
+
+        add(ModEntityTypes.SHARK.get(),"鲨鱼");
+        add(ModItems.RAW_SHARK_MEAT.get(), "生鲨鱼肉");
+        add(ModItems.COOKED_SHARK_MEAT.get(), "熟鲨鱼肉");
+        add(ModItems.BURNT_SHARK_MEAT.get(), "烧糊的鲨鱼肉");
+        add(ModItems.SHARK_SPAWN_EGG.get(), "鲨鱼刷怪蛋");
     }
 }
