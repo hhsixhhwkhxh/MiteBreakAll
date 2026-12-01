@@ -1,6 +1,6 @@
 package hhsixhhwkhxh.mite.entity.model;
 
-import hhsixhhwkhxh.mite.entity.renderer.MallardRenderState;
+import hhsixhhwkhxh.mite.entity.state.MallardRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

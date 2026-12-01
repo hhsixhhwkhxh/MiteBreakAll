@@ -315,5 +315,17 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.COOKED_SHARK_MEAT.get(), "熟鲨鱼肉");
         add(ModItems.BURNT_SHARK_MEAT.get(), "烧糊的鲨鱼肉");
         add(ModItems.SHARK_SPAWN_EGG.get(), "鲨鱼刷怪蛋");
+        add(ModItems.SHARK_BUCKET.get(), "鲨鱼桶");
+
+        add(ModEntityTypes.COYOTE.get(),"郊狼");
+        add(ModItems.RAW_WOLF_MEAT.get(), "生狼肉");
+        add(ModItems.COOKED_WOLF_MEAT.get(), "熟狼肉");
+        add(ModItems.BURNT_WOLF_MEAT.get(), "烧糊的狼肉");
+        add(ModItems.COYOTE_SPAWN_EGG.get(), "郊狼刷怪蛋");
+
+        add("subtitles.entity.coyote.ambient","郊狼：咆哮");
+        add("subtitles.entity.coyote.attack","郊狼：攻击");
+        add("subtitles.entity.coyote.death","郊狼：死亡");
+        add("subtitles.entity.coyote.hurt","郊狼：受伤");
     }
 }

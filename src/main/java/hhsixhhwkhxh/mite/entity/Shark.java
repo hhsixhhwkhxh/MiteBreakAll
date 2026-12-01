@@ -1,5 +1,6 @@
 package hhsixhhwkhxh.mite.entity;
 
+import hhsixhhwkhxh.mite.item.ModItems;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntityType;
@@ -15,7 +16,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Turtle;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -38,8 +38,8 @@ public class Shark extends AbstractFish {
     }
 
     @Override
-    public ItemStack getBucketItemStack() {
-        return new ItemStack(Items.COD_BUCKET);
+    public @NotNull ItemStack getBucketItemStack() {
+        return new ItemStack(ModItems.SHARK_BUCKET.get());
     }
 
     public static AttributeSupplier.@NotNull Builder createAttributes() {

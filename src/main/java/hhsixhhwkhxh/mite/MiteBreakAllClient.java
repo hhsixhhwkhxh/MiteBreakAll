@@ -80,6 +80,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.COUGAR.get(), CougarRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MALLARD.get(), MallardRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SHARK.get(), SharkRender::new);
+        event.registerEntityRenderer(ModEntityTypes.COYOTE.get(), CoyoteRenderer::new);
     }
 
 }

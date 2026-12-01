@@ -194,6 +194,22 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
                                         )
                         )
         );
+
+        this.add(
+                ModEntityTypes.COYOTE.get(),
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(ModItems.RAW_WOLF_MEAT)
+                                                        .apply(SmeltItemFunction.smelted().when(this.shouldSmeltLoot()))
+                                                        .setWeight(3)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(4.0F, 6.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
+                        )
+        );
     }
 
     @Override

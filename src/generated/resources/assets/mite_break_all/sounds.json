@@ -26,6 +26,34 @@
     ],
     "subtitle": "subtitles.entity.cougar.hurt"
   },
+  "coyote_ambient": {
+    "sounds": [
+      "mite_break_all:coyote/ambient1",
+      "mite_break_all:coyote/ambient2",
+      "mite_break_all:coyote/ambient3"
+    ],
+    "subtitle": "subtitles.entity.coyote.ambient"
+  },
+  "coyote_attack": {
+    "sounds": [
+      "mite_break_all:coyote/attack1",
+      "mite_break_all:coyote/attack2"
+    ],
+    "subtitle": "subtitles.entity.coyote.attack"
+  },
+  "coyote_death": {
+    "sounds": [
+      "mite_break_all:coyote/death"
+    ],
+    "subtitle": "subtitles.entity.coyote.death"
+  },
+  "coyote_hurt": {
+    "sounds": [
+      "mite_break_all:coyote/hurt1",
+      "mite_break_all:coyote/hurt2"
+    ],
+    "subtitle": "subtitles.entity.coyote.hurt"
+  },
   "elephant_baby_idle": {
     "sounds": [
       "mite_break_all:elephant/baby_idle1",

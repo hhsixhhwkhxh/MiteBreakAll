@@ -1,4 +1,4 @@
-package hhsixhhwkhxh.mite.entity.renderer;
+package hhsixhhwkhxh.mite.entity.state;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;

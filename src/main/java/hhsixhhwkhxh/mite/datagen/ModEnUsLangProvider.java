@@ -315,5 +315,17 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.COOKED_SHARK_MEAT.get(), "Cooked Shark Meat");
         add(ModItems.BURNT_SHARK_MEAT.get(), "Burnt Shark Meat");
         add(ModItems.SHARK_SPAWN_EGG.get(), "Shark Spawn Egg");
+        add(ModItems.SHARK_BUCKET.get(), "Shark Bucket");
+
+        add(ModEntityTypes.COYOTE.get(),"Coyote");
+        add(ModItems.RAW_WOLF_MEAT.get(), "Wolf Meat");
+        add(ModItems.COOKED_WOLF_MEAT.get(), "Cooked Wolf Meat");
+        add(ModItems.BURNT_WOLF_MEAT.get(), "Burnt Wolf Meat");
+        add(ModItems.COYOTE_SPAWN_EGG.get(), "Coyote Spawn Egg");
+
+        add("subtitles.entity.coyote.ambient","Coyote growls");
+        add("subtitles.entity.coyote.attack","Coyote attacks");
+        add("subtitles.entity.coyote.death","Coyote dies");
+        add("subtitles.entity.coyote.hurt","Coyote hurts");
     }
 }

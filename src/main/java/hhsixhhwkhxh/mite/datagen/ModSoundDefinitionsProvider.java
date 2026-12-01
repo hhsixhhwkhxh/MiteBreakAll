@@ -82,6 +82,39 @@ public class ModSoundDefinitionsProvider extends SoundDefinitionsProvider {
                 )
                 .subtitle("subtitles.entity.cougar.hurt")
         );
+
+
+        add(ModSoundEvents.COYOTE_AMBIENT, SoundDefinition.definition()
+                .with(
+                        sound(modRL("coyote/ambient1")),
+                        sound(modRL("coyote/ambient2")),
+                        sound(modRL("coyote/ambient3"))
+                )
+                .subtitle("subtitles.entity.coyote.ambient")
+        );
+
+        add(ModSoundEvents.COYOTE_ATTACK, SoundDefinition.definition()
+                .with(
+                        sound(modRL("coyote/attack1")),
+                        sound(modRL("coyote/attack2"))
+                )
+                .subtitle("subtitles.entity.coyote.attack")
+        );
+
+        add(ModSoundEvents.COYOTE_DEATH, SoundDefinition.definition()
+                .with(
+                        sound(modRL("coyote/death"))
+                )
+                .subtitle("subtitles.entity.coyote.death")
+        );
+
+        add(ModSoundEvents.COYOTE_HURT, SoundDefinition.definition()
+                .with(
+                        sound(modRL("coyote/hurt1")),
+                        sound(modRL("coyote/hurt2"))
+                )
+                .subtitle("subtitles.entity.coyote.hurt")
+        );
     }
 
     private static ResourceLocation modRL(String path){

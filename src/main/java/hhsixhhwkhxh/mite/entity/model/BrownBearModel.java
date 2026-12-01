@@ -1,15 +1,11 @@
 package hhsixhhwkhxh.mite.entity.model;
 
-import hhsixhhwkhxh.mite.entity.renderer.BearRenderState;
+import hhsixhhwkhxh.mite.entity.state.BearRenderState;
 import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.QuadrupedModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.entity.state.PolarBearRenderState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.Set;
 

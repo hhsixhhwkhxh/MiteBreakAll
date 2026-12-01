@@ -39,6 +39,11 @@ public class ModEntityTypes {
             .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "shark")
             )));
 
+    public static final Supplier<EntityType<Coyote>> COYOTE  = ENTITY_TYPES.register("coyote",()->EntityType.Builder.of(Coyote::new, MobCategory.CREATURE)
+            .sized(1F, 1F).clientTrackingRange(10)
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "coyote")
+            )));
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
     }

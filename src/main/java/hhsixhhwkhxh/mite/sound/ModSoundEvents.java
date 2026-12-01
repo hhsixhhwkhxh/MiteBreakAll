@@ -49,6 +49,25 @@ public class ModSoundEvents {
             SoundEvent::createVariableRangeEvent
     );
 
+    public static final Supplier<SoundEvent> COYOTE_DEATH = SOUND_EVENTS.register(
+            "coyote_death",
+            SoundEvent::createVariableRangeEvent
+    );
+
+    public static final Supplier<SoundEvent> COYOTE_HURT = SOUND_EVENTS.register(
+            "coyote_hurt",
+            SoundEvent::createVariableRangeEvent
+    );
+
+    public static final Supplier<SoundEvent> COYOTE_ATTACK = SOUND_EVENTS.register(
+            "coyote_attack",
+            SoundEvent::createVariableRangeEvent
+    );
+    public static final Supplier<SoundEvent> COYOTE_AMBIENT = SOUND_EVENTS.register(
+            "coyote_ambient",
+            SoundEvent::createVariableRangeEvent
+    );
+
     public static void register(IEventBus eventBus){
         SOUND_EVENTS.register(eventBus);
     }

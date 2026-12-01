@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import hhsixhhwkhxh.mite.entity.Mallard;
 import hhsixhhwkhxh.mite.entity.model.MallardModel;
 import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
-import net.minecraft.client.model.geom.ModelLayers;
+import hhsixhhwkhxh.mite.entity.state.MallardRenderState;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;

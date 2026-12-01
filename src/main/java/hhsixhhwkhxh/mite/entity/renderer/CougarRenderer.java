@@ -3,6 +3,7 @@ package hhsixhhwkhxh.mite.entity.renderer;
 import hhsixhhwkhxh.mite.entity.Cougar;
 import hhsixhhwkhxh.mite.entity.model.CougarModel;
 import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
+import hhsixhhwkhxh.mite.entity.state.CougarRenderState;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +19,7 @@ public class CougarRenderer extends AgeableMobRenderer<Cougar, CougarRenderState
         return -1;
     }
 
-    public @NotNull ResourceLocation getTextureLocation(CougarRenderState renderState) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull CougarRenderState renderState) {
         return CougarRenderState.DEFAULT_TEXTURE;
     }
 
@@ -30,13 +31,7 @@ public class CougarRenderer extends AgeableMobRenderer<Cougar, CougarRenderState
         super.extractRenderState(elephant, renderState, partialTick);
         renderState.isAngry = elephant.isAngry();
 
-//        renderState.earFlapAnimationState.copyFrom(elephant.earFlapAnimationState);
-//        renderState.tailFlickAnimationState.copyFrom(elephant.tailFlickAnimationState);
-//        renderState.trunkCurlAnimationState.copyFrom(elephant.trunkCurlAnimationState);
     }
 
-//    @Override
-//    protected float getShadowRadius(CougarRenderState renderState) {
-//        return super.getShadowRadius(renderState) * 2.4F;
-//    }
+
 }

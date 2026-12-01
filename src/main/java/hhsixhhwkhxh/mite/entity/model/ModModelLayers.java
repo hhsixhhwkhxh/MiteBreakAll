@@ -18,6 +18,9 @@ public class ModModelLayers {
 
     public static final ModelLayerLocation SHARK = register("shark");
 
+    public static final ModelLayerLocation COYOTE = register("coyote");
+    public static final ModelLayerLocation COYOTE_BABY = register("coyote_baby");
+
     private static ModelLayerLocation register(String path){
         return new ModelLayerLocation(
                 ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, path),

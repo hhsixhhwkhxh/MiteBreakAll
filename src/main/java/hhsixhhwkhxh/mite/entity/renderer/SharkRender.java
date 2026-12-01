@@ -3,6 +3,7 @@ package hhsixhhwkhxh.mite.entity.renderer;
 import hhsixhhwkhxh.mite.entity.Shark;
 import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
 import hhsixhhwkhxh.mite.entity.model.SharkModel;
+import hhsixhhwkhxh.mite.entity.state.SharkRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;

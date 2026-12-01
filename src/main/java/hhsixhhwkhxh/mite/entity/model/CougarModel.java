@@ -3,10 +3,7 @@
 // Paste this class into your mod and generate all required imports
 package hhsixhhwkhxh.mite.entity.model;
 
-import hhsixhhwkhxh.mite.entity.animation.ElephantAnimation;
-import hhsixhhwkhxh.mite.entity.renderer.CougarRenderState;
-import hhsixhhwkhxh.mite.entity.renderer.ElephantRenderState;
-import net.minecraft.client.animation.KeyframeAnimation;
+import hhsixhhwkhxh.mite.entity.state.CougarRenderState;
 import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -28,11 +25,6 @@ public class CougarModel extends EntityModel<CougarRenderState>{
 	private final ModelPart rightFrontLeg;
 	private final ModelPart rightHindLeg;
 
-
-//	private final KeyframeAnimation earFlapAnimation;
-//	private final KeyframeAnimation tailFlickAnimation;
-//	private final KeyframeAnimation trunkCurlAnimation;
-
 	public CougarModel(ModelPart root) {
         super(root);
 		this.head = root.getChild("head");
@@ -42,10 +34,6 @@ public class CougarModel extends EntityModel<CougarRenderState>{
 		this.leftHindLeg = this.body.getChild("left_hind_leg");
 		this.rightFrontLeg = this.body.getChild("right_front_leg");
 		this.rightHindLeg = this.body.getChild("right_hind_leg");
-
-//		earFlapAnimation = ElephantAnimation.ELEPHANT_EAR_FLAP.bake(root);
-//		tailFlickAnimation = ElephantAnimation.ELEPHANT_TAIL_FLICK.bake(root);
-//		trunkCurlAnimation = ElephantAnimation.ELEPHANT_TRUNK_CURL.bake(root);
 
 	}
 
@@ -123,11 +111,6 @@ public class CougarModel extends EntityModel<CougarRenderState>{
 
 		this.head.xRot = renderState.xRot * (float) (Math.PI / 180.0);
 		this.head.yRot = renderState.yRot * (float) (Math.PI / 180.0);
-
-//		earFlapAnimation.apply(renderState.earFlapAnimationState, renderState.ageInTicks);
-//		tailFlickAnimation.apply(renderState.tailFlickAnimationState, renderState.ageInTicks);
-//		trunkCurlAnimation.apply(renderState.trunkCurlAnimationState, renderState.ageInTicks);
-
 
 	}
 

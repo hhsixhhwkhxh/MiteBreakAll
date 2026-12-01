@@ -1,16 +1,9 @@
-package hhsixhhwkhxh.mite.entity.renderer;
+package hhsixhhwkhxh.mite.entity.state;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AnimationState;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-
-import javax.annotation.Nullable;
 
 //@OnlyIn(Dist.CLIENT)
 public class ElephantRenderState extends LivingEntityRenderState {

@@ -1,7 +1,7 @@
 package hhsixhhwkhxh.mite.entity.model;
 
 import hhsixhhwkhxh.mite.entity.animation.SharkAnimation;
-import hhsixhhwkhxh.mite.entity.renderer.SharkRenderState;
+import hhsixhhwkhxh.mite.entity.state.SharkRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;

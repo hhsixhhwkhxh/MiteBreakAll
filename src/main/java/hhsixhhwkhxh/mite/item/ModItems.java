@@ -7,19 +7,24 @@ import hhsixhhwkhxh.mite.entity.ModEntityTypes;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.enchantment.Enchantable;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -345,6 +350,24 @@ public class ModItems {
     ));
 
     public static final DeferredItem<Item> SHARK_SPAWN_EGG = ITEMS.registerItem("shark_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SHARK.get(), properties));
+
+    public static final DeferredItem<Item> SHARK_BUCKET = ITEMS.registerItem(
+            "shark_bucket",
+            properties -> new MobBucketItem(ModEntityTypes.SHARK.get(), Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, properties),
+            new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+    );
+
+    public static final DeferredItem<Item> RAW_WOLF_MEAT = ITEMS.registerItem("raw_wolf_meat",Item::new,new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.25F).build()));
+    public static final DeferredItem<Item> COOKED_WOLF_MEAT = ITEMS.registerItem("cooked_wolf_meat",Item::new,new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.5F).build()));
+    public static final DeferredItem<Item> BURNT_WOLF_MEAT = ITEMS.registerItem("burnt_wolf_meat",Item::new,new Item.Properties().food(
+            new FoodProperties.Builder().nutrition(1).saturationModifier(0.5F).build(),
+            defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(MobEffects.POISON, 200, 0), 0.8F)
+                    )
+                    .build()
+    ));
+
+    public static final DeferredItem<Item> COYOTE_SPAWN_EGG = ITEMS.registerItem("coyote_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.COYOTE.get(), properties));
 
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(

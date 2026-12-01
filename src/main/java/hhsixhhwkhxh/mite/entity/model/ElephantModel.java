@@ -4,7 +4,7 @@
 package hhsixhhwkhxh.mite.entity.model;
 
 import hhsixhhwkhxh.mite.entity.animation.ElephantAnimation;
-import hhsixhhwkhxh.mite.entity.renderer.ElephantRenderState;
+import hhsixhhwkhxh.mite.entity.state.ElephantRenderState;
 import net.minecraft.client.animation.KeyframeAnimation;
 import net.minecraft.client.model.BabyModelTransform;
 import net.minecraft.client.model.EntityModel;
