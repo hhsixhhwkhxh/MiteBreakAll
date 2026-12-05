@@ -327,5 +327,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add("subtitles.entity.coyote.attack","Coyote attacks");
         add("subtitles.entity.coyote.death","Coyote dies");
         add("subtitles.entity.coyote.hurt","Coyote hurts");
+
+        add(ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(), "Plain Zombie Spawn Egg");
+        add(ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(), "Snow Zombie Spawn Egg");
     }
 }

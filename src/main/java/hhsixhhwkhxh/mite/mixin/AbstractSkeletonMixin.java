@@ -1,7 +1,7 @@
 package hhsixhhwkhxh.mite.mixin;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
-import hhsixhhwkhxh.mite.custom.ModRangedBowAttackGoal;
+import hhsixhhwkhxh.mite.entity.goal.ModRangedBowAttackGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;

@@ -284,6 +284,9 @@ public class ModCreativeModeTabs {
             output.accept(ModItems.BURNT_WOLF_MEAT);
             output.accept(ModItems.COYOTE_SPAWN_EGG);
 
+            output.accept(ModItems.PLAIN_ZOMBIE_SPAWN_EGG);
+            output.accept(ModItems.SNOW_ZOMBIE_SPAWN_EGG);
+
         }).build();
     });
 

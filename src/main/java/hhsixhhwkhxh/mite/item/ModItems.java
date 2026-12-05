@@ -2,15 +2,16 @@ package hhsixhhwkhxh.mite.item;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import hhsixhhwkhxh.mite.custom.MaterialFamilyType;
+import hhsixhhwkhxh.mite.custom.ModSpawnEggItem;
 import hhsixhhwkhxh.mite.datacomponent.*;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
+import hhsixhhwkhxh.mite.entity.variant.ZombieVariant;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
@@ -366,6 +367,10 @@ public class ModItems {
                     )
                     .build()
     ));
+
+    public static final DeferredItem<Item> PLAIN_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("plain_zombie_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_ZOMBIE.get(), biomeZombie -> {biomeZombie.setVariant(ZombieVariant.PLAIN);}, properties));
+    public static final DeferredItem<Item> SNOW_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("snow_zombie_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_ZOMBIE.get(), biomeZombie -> {biomeZombie.setVariant(ZombieVariant.SNOW);}, properties));
+
 
     public static final DeferredItem<Item> COYOTE_SPAWN_EGG = ITEMS.registerItem("coyote_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.COYOTE.get(), properties));
 

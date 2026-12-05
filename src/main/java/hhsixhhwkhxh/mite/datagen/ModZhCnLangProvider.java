@@ -327,5 +327,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add("subtitles.entity.coyote.attack","郊狼：攻击");
         add("subtitles.entity.coyote.death","郊狼：死亡");
         add("subtitles.entity.coyote.hurt","郊狼：受伤");
+
+        add(ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(), "平原僵尸刷怪蛋");
+        add(ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(), "雪原僵尸刷怪蛋");
     }
 }

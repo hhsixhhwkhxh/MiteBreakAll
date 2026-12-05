@@ -338,6 +338,10 @@ public class ModModelProvider extends ModelProvider {
         generateSimpleFlatItem(blockModels,ModItems.COOKED_WOLF_MEAT.get(),FolderType.MEAT);
         generateSimpleFlatItem(blockModels,ModItems.BURNT_WOLF_MEAT.get(),FolderType.MEAT);
         generateSimpleFlatItem(blockModels,ModItems.COYOTE_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+
+        generateSimpleFlatItem(blockModels,ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+        generateSimpleFlatItem(blockModels,ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+
     }
 
     public enum FolderType{

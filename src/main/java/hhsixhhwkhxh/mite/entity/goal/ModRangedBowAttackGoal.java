@@ -1,4 +1,4 @@
-package hhsixhhwkhxh.mite.custom;
+package hhsixhhwkhxh.mite.entity.goal;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
