@@ -1,0 +1,104 @@
+package hhsixhhwkhxh.mite.entity;
+
+import hhsixhhwkhxh.mite.entity.model.*;
+import net.minecraft.client.model.HumanoidArmorModel;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+
+public class ModLayerDefinitions {
+    private static final CubeDeformation FISH_PATTERN_DEFORMATION = new CubeDeformation(0.008F);
+    public static final CubeDeformation OUTER_ARMOR_DEFORMATION = new CubeDeformation(1.0F);
+    public static final CubeDeformation INNER_ARMOR_DEFORMATION = new CubeDeformation(0.5F);
+
+
+    public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(
+                ModModelLayers.BROWN_BEAR,
+                ()-> BrownBearModel.createBodyLayer(false)
+        );
+        event.registerLayerDefinition(
+                ModModelLayers.BROWN_BEAR_BABY,
+                ()->BrownBearModel.createBodyLayer(true)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.ELEPHANT,
+                ()-> LayerDefinition.create(ElephantModel.createMeshDefinition(), 128, 256)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.ELEPHANT_BABY,
+                ()->LayerDefinition.create(ElephantModel.createMeshDefinition().apply(ElephantModel.BABY_TRANSFORMER), 128, 256)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.COUGAR,
+                ()->LayerDefinition.create(CougarModel.createMeshDefinition(), 64, 64)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.COUGAR_BABY,
+                ()->LayerDefinition.create(CougarModel.createMeshDefinition().apply(CougarModel.BABY_TRANSFORMER), 64, 64)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.MALLARD,
+                ()->LayerDefinition.create(MallardModel.createMeshDefinition(), 32, 32)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.SHARK,
+                ()->LayerDefinition.create(SharkModel.createMeshDefinition(), 256, 256)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.COYOTE,
+                ()->LayerDefinition.create(CoyoteModel.createMeshDefinition(), 64, 64)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.COYOTE_BABY,
+                ()->LayerDefinition.create(CoyoteModel.createMeshDefinition().apply(CoyoteModel.BABY_TRANSFORMER), 64, 64)
+        );
+
+        LayerDefinition zombieDefinition = LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64);
+        //LayerDefinition zombieOuterDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(new CubeDeformation(1.02F)), 64, 32);
+        LayerDefinition zombieOuterDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(OUTER_ARMOR_DEFORMATION), 64, 32);
+
+        LayerDefinition zombieInnerDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(INNER_ARMOR_DEFORMATION), 64, 32);
+
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE,
+                ()->zombieDefinition
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE_INNER_ARMOR,
+                ()->zombieInnerDefinition
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE_OUTER_ARMOR,
+                ()->zombieOuterDefinition
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE_BABY,
+                ()->zombieDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE_BABY_INNER_ARMOR,
+                ()->zombieInnerDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_ZOMBIE_BABY_OUTER_ARMOR,
+                ()->zombieOuterDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
+        );
+
+    }
+}

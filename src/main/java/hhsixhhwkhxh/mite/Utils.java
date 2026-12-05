@@ -14,12 +14,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -238,5 +241,14 @@ public final class Utils {
             return;
         }
         output.putString(key, BuiltInRegistries.BLOCK.getKey(block).toString());
+    }
+
+    public static boolean isHardDifficulty(LevelAccessor levelAccessor){
+        Difficulty difficulty = levelAccessor.getDifficulty();
+        return (difficulty.equals(Difficulty.HARD) || difficulty.equals(Difficulty.NORMAL));
+    }
+
+    public static boolean isLegacySolid(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.isCollisionShapeFullBlock(level, pos) && state.isSuffocating(level, pos);
     }
 }

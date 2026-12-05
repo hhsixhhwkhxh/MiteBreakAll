@@ -2,7 +2,7 @@ package hhsixhhwkhxh.mite.entity.renderer;
 
 import hhsixhhwkhxh.mite.entity.Cougar;
 import hhsixhhwkhxh.mite.entity.model.CougarModel;
-import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
+import hhsixhhwkhxh.mite.entity.ModModelLayers;
 import hhsixhhwkhxh.mite.entity.state.CougarRenderState;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

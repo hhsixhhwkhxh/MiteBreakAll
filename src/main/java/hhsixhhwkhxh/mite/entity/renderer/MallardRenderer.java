@@ -3,7 +3,7 @@ package hhsixhhwkhxh.mite.entity.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import hhsixhhwkhxh.mite.entity.Mallard;
 import hhsixhhwkhxh.mite.entity.model.MallardModel;
-import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
+import hhsixhhwkhxh.mite.entity.ModModelLayers;
 import hhsixhhwkhxh.mite.entity.state.MallardRenderState;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -3,7 +3,7 @@ package hhsixhhwkhxh.mite.entity.renderer;
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import hhsixhhwkhxh.mite.entity.BrownBear;
 import hhsixhhwkhxh.mite.entity.model.BrownBearModel;
-import hhsixhhwkhxh.mite.entity.model.ModModelLayers;
+import hhsixhhwkhxh.mite.entity.ModModelLayers;
 import hhsixhhwkhxh.mite.entity.state.BearRenderState;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

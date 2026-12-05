@@ -1,5 +1,6 @@
 package hhsixhhwkhxh.mite;
 
+import cpw.mods.modlauncher.EnumerationHelper;
 import hhsixhhwkhxh.mite.accessor.PlayerMixinAccessor;
 import hhsixhhwkhxh.mite.custom.AnvilItemState;
 import hhsixhhwkhxh.mite.custom.PlayerWaterData;
@@ -21,6 +22,8 @@ import hhsixhhwkhxh.mite.blockentity.ModBlockEntities;
 import hhsixhhwkhxh.mite.item.ModItems;
 import hhsixhhwkhxh.mite.menu.ModMenuTypes;
 import hhsixhhwkhxh.mite.sound.ModSoundEvents;
+import net.minecraft.client.model.HumanoidArmorModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.core.component.DataComponents;
@@ -93,7 +96,7 @@ public class MiteBreakAll {
         modEventBus.addListener(this::registerPayloads);
         modEventBus.addListener(this::registerSelectProperties);
         modEventBus.addListener(this::onEntityAttributeCreation);
-        modEventBus.addListener(this::onRegisterLayerDefinitions);
+        modEventBus.addListener(ModLayerDefinitions::onRegisterLayerDefinitions);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -229,60 +232,11 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.MALLARD.get(), Mallard.createAttributes().build());
         event.put(ModEntityTypes.SHARK.get(), Shark.createAttributes().build());
         event.put(ModEntityTypes.COYOTE.get(), Coyote.createAttributes().build());
+        event.put(ModEntityTypes.BIOME_ZOMBIE.get(), BiomeZombie.createAttributes().build());
     }
 
 
-    private void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(
-                ModModelLayers.BROWN_BEAR,
-                ()->BrownBearModel.createBodyLayer(false)
-        );
-        event.registerLayerDefinition(
-                ModModelLayers.BROWN_BEAR_BABY,
-                ()->BrownBearModel.createBodyLayer(true)
-        );
 
-        event.registerLayerDefinition(
-                ModModelLayers.ELEPHANT,
-                ()->LayerDefinition.create(ElephantModel.createMeshDefinition(), 128, 256)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.ELEPHANT_BABY,
-                ()->LayerDefinition.create(ElephantModel.createMeshDefinition().apply(ElephantModel.BABY_TRANSFORMER), 128, 256)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.COUGAR,
-                ()->LayerDefinition.create(CougarModel.createMeshDefinition(), 64, 64)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.COUGAR_BABY,
-                ()->LayerDefinition.create(CougarModel.createMeshDefinition().apply(CougarModel.BABY_TRANSFORMER), 64, 64)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.MALLARD,
-                ()->LayerDefinition.create(MallardModel.createMeshDefinition(), 32, 32)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.SHARK,
-                ()->LayerDefinition.create(SharkModel.createMeshDefinition(), 256, 256)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.COYOTE,
-                ()->LayerDefinition.create(CoyoteModel.createMeshDefinition(), 64, 64)
-        );
-
-        event.registerLayerDefinition(
-                ModModelLayers.COYOTE_BABY,
-                ()->LayerDefinition.create(CoyoteModel.createMeshDefinition().apply(CoyoteModel.BABY_TRANSFORMER), 64, 64)
-        );
-
-    }
 
 
 }

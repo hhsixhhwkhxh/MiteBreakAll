@@ -1,4 +1,4 @@
-package hhsixhhwkhxh.mite.entity.model;
+package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -20,6 +20,29 @@ public class ModModelLayers {
 
     public static final ModelLayerLocation COYOTE = register("coyote");
     public static final ModelLayerLocation COYOTE_BABY = register("coyote_baby");
+
+
+    public static final ModelLayerLocation BIOME_ZOMBIE = register("biome_zombie");
+    public static final ModelLayerLocation BIOME_ZOMBIE_BABY = register("biome_zombie_baby");
+    public static final ModelLayerLocation BIOME_ZOMBIE_BABY_INNER_ARMOR = registerInnerArmor("biome_zombie_baby");
+    public static final ModelLayerLocation BIOME_ZOMBIE_BABY_OUTER_ARMOR = registerOuterArmor("biome_zombie_baby");
+    public static final ModelLayerLocation BIOME_ZOMBIE_INNER_ARMOR = registerInnerArmor("biome_zombie");
+    public static final ModelLayerLocation BIOME_ZOMBIE_OUTER_ARMOR = registerOuterArmor("biome_zombie");
+
+    private static ModelLayerLocation registerInnerArmor(String path) {
+        return register(path, "inner_armor");
+    }
+
+    private static ModelLayerLocation registerOuterArmor(String path) {
+        return register(path, "outer_armor");
+    }
+
+    private static ModelLayerLocation register(String path, String model) {
+        return new ModelLayerLocation(
+                ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, path),
+                model
+        );
+    }
 
     private static ModelLayerLocation register(String path){
         return new ModelLayerLocation(

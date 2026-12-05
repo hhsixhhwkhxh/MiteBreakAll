@@ -5,9 +5,11 @@
   "mixins": [
     "AbstractSkeletonMixin",
     "EnchantmentMenuMixin",
+    "PathTypeMixin",
     "PlayerMixin",
     "RecipeManagerMixin",
-    "ServerGamePacketListenerImplMixin"
+    "ServerGamePacketListenerImplMixin",
+    "WalkNodeEvaluatorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -18,5 +20,8 @@
   "client": [
     "GuiMixin",
     "LocalPlayerMixin"
-  ]
+  ],
+  "mixinextras": {
+    "minVersion": "0.5.3"
+  }
 }

@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.monster.Zombie;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -39,10 +40,21 @@ public class ModEntityTypes {
             .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "shark")
             )));
 
-    public static final Supplier<EntityType<Coyote>> COYOTE  = ENTITY_TYPES.register("coyote",()->EntityType.Builder.of(Coyote::new, MobCategory.CREATURE)
+    public static final Supplier<EntityType<Coyote>> COYOTE = ENTITY_TYPES.register("coyote",()->EntityType.Builder.of(Coyote::new, MobCategory.CREATURE)
             .sized(1F, 1F).clientTrackingRange(10)
             .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "coyote")
             )));
+
+    public static final Supplier<EntityType<BiomeZombie>> BIOME_ZOMBIE = ENTITY_TYPES.register(
+            "biome_zombie",()->
+            EntityType.Builder.<BiomeZombie>of(BiomeZombie::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .eyeHeight(1.74F)
+                    .passengerAttachments(2.0125F)
+                    .ridingOffset(-0.7F)
+                    .clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "biome_zombie")))
+    );
 
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
