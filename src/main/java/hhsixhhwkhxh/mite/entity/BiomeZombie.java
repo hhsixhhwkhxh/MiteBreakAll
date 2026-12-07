@@ -2,6 +2,7 @@ package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.entity.goal.BreakBlockGoal;
 import hhsixhhwkhxh.mite.entity.variant.ZombieVariant;
+import hhsixhhwkhxh.mite.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -21,12 +22,14 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.monster.ZombifiedPiglin;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class BiomeZombie extends Zombie {
 
@@ -109,4 +112,12 @@ public class BiomeZombie extends Zombie {
         return new GroundPathNavigation(this, level);
     }
 
+    @Override
+    public @Nullable ItemStack getPickResult() {
+        return switch (getVariant()){
+            case PLAIN -> ModItems.PLAIN_ZOMBIE_SPAWN_EGG.toStack();
+            case SNOW -> ModItems.SNOW_ZOMBIE_SPAWN_EGG.toStack();
+            default -> super.getPickResult();
+        };
+    }
 }

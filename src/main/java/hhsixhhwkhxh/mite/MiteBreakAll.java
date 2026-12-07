@@ -29,6 +29,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -43,6 +44,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
+import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
@@ -59,6 +61,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+
+import java.util.Collections;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(MiteBreakAll.MOD_ID)
@@ -233,10 +237,22 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.SHARK.get(), Shark.createAttributes().build());
         event.put(ModEntityTypes.COYOTE.get(), Coyote.createAttributes().build());
         event.put(ModEntityTypes.BIOME_ZOMBIE.get(), BiomeZombie.createAttributes().build());
+        event.put(ModEntityTypes.CONFUSED_CREEPER.get(), ConfusedCreeper.createAttributes().build());
     }
 
+    @SubscribeEvent
+    public void onPlayerHurtByExplosion(ExplosionEvent.Detonate event){
+        Entity sourceEntity = event.getExplosion().getDirectSourceEntity();
+        if(!(sourceEntity instanceof ConfusedCreeper)){
+            return;
+        }
 
-
+        event.getAffectedEntities().forEach(entity -> {
+            if(entity instanceof Player player){
+                Collections.shuffle(player.getInventory().getNonEquipmentItems());
+            }
+        });
+    }
 
 
 }

@@ -342,6 +342,7 @@ public class ModModelProvider extends ModelProvider {
         generateSimpleFlatItem(blockModels,ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
         generateSimpleFlatItem(blockModels,ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
 
+        generateSimpleFlatItem(blockModels,ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
     }
 
     public enum FolderType{

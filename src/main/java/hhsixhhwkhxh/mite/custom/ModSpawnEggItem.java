@@ -63,15 +63,13 @@ public class ModSpawnEggItem<T extends Mob> extends SpawnEggItem {
 
                 T entity = defaultType.spawn(
                         (ServerLevel)level,
-                        itemstack,
-                        context.getPlayer(),
+                        entityPropertySetter,
                         spawnPos,
                         EntitySpawnReason.SPAWN_ITEM_USE,
                         true,
                         !Objects.equals(clickedPos, spawnPos) && direction == Direction.UP
                 );
                 if (entity != null) {
-                    entityPropertySetter.accept(entity);
                     itemstack.shrink(1);
                     level.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, clickedPos);
                 }
@@ -94,11 +92,10 @@ public class ModSpawnEggItem<T extends Mob> extends SpawnEggItem {
                 return InteractionResult.PASS;
             } else if (level.mayInteract(player, pos) && player.mayUseItemAt(pos, blockhitresult.getDirection(), itemstack)) {
 
-                T entity = defaultType.spawn(serverlevel, itemstack, player, pos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
+                T entity = defaultType.spawn(serverlevel, entityPropertySetter, pos, EntitySpawnReason.SPAWN_ITEM_USE, false, false);
                 if (entity == null) {
                     return InteractionResult.PASS;
                 } else {
-                    entityPropertySetter.accept(entity);
                     itemstack.consume(1, player);
                     player.awardStat(Stats.ITEM_USED.get(this));
                     level.gameEvent(player, GameEvent.ENTITY_PLACE, entity.position());

@@ -330,5 +330,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
         add(ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(), "平原僵尸刷怪蛋");
         add(ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(), "雪原僵尸刷怪蛋");
+        add(ModEntityTypes.BIOME_ZOMBIE.get(), "群系僵尸");
+
+        add(ModEntityTypes.CONFUSED_CREEPER.get(), "错乱苦力怕");
+        add(ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(), "错乱苦力怕刷怪蛋");
     }
 }

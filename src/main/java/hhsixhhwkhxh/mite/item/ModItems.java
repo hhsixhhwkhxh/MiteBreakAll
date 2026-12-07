@@ -368,11 +368,12 @@ public class ModItems {
                     .build()
     ));
 
+    public static final DeferredItem<Item> COYOTE_SPAWN_EGG = ITEMS.registerItem("coyote_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.COYOTE.get(), properties));
+
     public static final DeferredItem<Item> PLAIN_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("plain_zombie_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_ZOMBIE.get(), biomeZombie -> {biomeZombie.setVariant(ZombieVariant.PLAIN);}, properties));
     public static final DeferredItem<Item> SNOW_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("snow_zombie_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_ZOMBIE.get(), biomeZombie -> {biomeZombie.setVariant(ZombieVariant.SNOW);}, properties));
 
-
-    public static final DeferredItem<Item> COYOTE_SPAWN_EGG = ITEMS.registerItem("coyote_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.COYOTE.get(), properties));
+    public static final DeferredItem<Item> CONFUSED_CREEPER_SPAWN_EGG = ITEMS.registerItem("confused_creeper_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.CONFUSED_CREEPER.get(), properties));
 
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(

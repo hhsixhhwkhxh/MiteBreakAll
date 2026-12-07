@@ -82,6 +82,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.SHARK.get(), SharkRender::new);
         event.registerEntityRenderer(ModEntityTypes.COYOTE.get(), CoyoteRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BIOME_ZOMBIE.get(), BiomeZombieRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.CONFUSED_CREEPER.get(), ConfusedCreeperRenderer::new);
     }
 
 }

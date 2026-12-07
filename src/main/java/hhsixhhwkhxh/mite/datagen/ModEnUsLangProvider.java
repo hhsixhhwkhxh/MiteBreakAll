@@ -330,5 +330,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModItems.PLAIN_ZOMBIE_SPAWN_EGG.get(), "Plain Zombie Spawn Egg");
         add(ModItems.SNOW_ZOMBIE_SPAWN_EGG.get(), "Snow Zombie Spawn Egg");
+        add(ModEntityTypes.BIOME_ZOMBIE.get(), "Biome Zombie");
+
+        add(ModEntityTypes.CONFUSED_CREEPER.get(), "Confused Creeper");
+        add(ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(), "Confused Creeper Spawn Egg");
     }
 }

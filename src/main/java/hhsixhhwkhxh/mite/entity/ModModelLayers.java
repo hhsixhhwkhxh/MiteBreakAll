@@ -29,6 +29,8 @@ public class ModModelLayers {
     public static final ModelLayerLocation BIOME_ZOMBIE_INNER_ARMOR = registerInnerArmor("biome_zombie");
     public static final ModelLayerLocation BIOME_ZOMBIE_OUTER_ARMOR = registerOuterArmor("biome_zombie");
 
+    public static final ModelLayerLocation CONFUSED_CREEPER = register("confused_creeper");
+
     private static ModelLayerLocation registerInnerArmor(String path) {
         return register(path, "inner_armor");
     }

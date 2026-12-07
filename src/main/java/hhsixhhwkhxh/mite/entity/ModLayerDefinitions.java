@@ -100,5 +100,10 @@ public class ModLayerDefinitions {
                 ()->zombieOuterDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
         );
 
+        event.registerLayerDefinition(
+                ModModelLayers.CONFUSED_CREEPER,
+                ()->LayerDefinition.create(ConfusedCreeperModel.createMeshDefinition(), 64, 32)
+        );
+
     }
 }
