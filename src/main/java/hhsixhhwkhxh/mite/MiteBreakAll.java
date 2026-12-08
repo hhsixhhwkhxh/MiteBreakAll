@@ -238,6 +238,8 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.COYOTE.get(), Coyote.createAttributes().build());
         event.put(ModEntityTypes.BIOME_ZOMBIE.get(), BiomeZombie.createAttributes().build());
         event.put(ModEntityTypes.CONFUSED_CREEPER.get(), ConfusedCreeper.createAttributes().build());
+        event.put(ModEntityTypes.SPLITTING_CREEPER.get(), SplittingCreeper.createAttributes().build());
+        event.put(ModEntityTypes.SMALL_CREEPER.get(), SmallCreeper.createAttributes().build());
     }
 
     @SubscribeEvent

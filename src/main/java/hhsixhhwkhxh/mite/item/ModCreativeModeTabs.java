@@ -288,6 +288,8 @@ public class ModCreativeModeTabs {
             output.accept(ModItems.SNOW_ZOMBIE_SPAWN_EGG);
             output.accept(ModItems.CONFUSED_CREEPER_SPAWN_EGG);
 
+            output.accept(ModItems.SPLITTING_CREEPER_SPAWN_EGG);
+
         }).build();
     });
 

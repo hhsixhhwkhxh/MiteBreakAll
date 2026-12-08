@@ -1,10 +1,12 @@
 package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.entity.model.*;
+import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.world.entity.monster.Creeper;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public class ModLayerDefinitions {
@@ -103,6 +105,16 @@ public class ModLayerDefinitions {
         event.registerLayerDefinition(
                 ModModelLayers.CONFUSED_CREEPER,
                 ()->LayerDefinition.create(ConfusedCreeperModel.createMeshDefinition(), 64, 32)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.SPLITTING_CREEPER,
+                ()->LayerDefinition.create(SplittingCreeperModel.createMeshDefinition(), 64, 32)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.SMALL_CREEPER,
+                ()->CreeperModel.createBodyLayer(CubeDeformation.NONE).apply(HumanoidModel.BABY_TRANSFORMER)
         );
 
     }

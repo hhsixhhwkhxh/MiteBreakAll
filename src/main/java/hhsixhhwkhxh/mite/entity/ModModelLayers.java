@@ -31,6 +31,10 @@ public class ModModelLayers {
 
     public static final ModelLayerLocation CONFUSED_CREEPER = register("confused_creeper");
 
+    public static final ModelLayerLocation SPLITTING_CREEPER = register("splitting_creeper");
+
+    public static final ModelLayerLocation SMALL_CREEPER = register("small_creeper");
+
     private static ModelLayerLocation registerInnerArmor(String path) {
         return register(path, "inner_armor");
     }

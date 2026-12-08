@@ -62,6 +62,16 @@ public class ModEntityTypes {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "confused_creeper")))
     );
 
+    public static final Supplier<EntityType<SplittingCreeper>> SPLITTING_CREEPER = ENTITY_TYPES.register(
+            "splitting_creeper", ()-> EntityType.Builder.of(SplittingCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "splitting_creeper")))
+    );
+
+    public static final Supplier<EntityType<SmallCreeper>> SMALL_CREEPER = ENTITY_TYPES.register(
+            "small_creeper", ()-> EntityType.Builder.of(SmallCreeper::new, MobCategory.MONSTER).sized(0.6F, 0.85F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "small_creeper")))
+    );
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
     }

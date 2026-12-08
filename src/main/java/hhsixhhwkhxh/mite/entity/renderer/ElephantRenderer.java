@@ -38,7 +38,7 @@ public class ElephantRenderer extends AgeableMobRenderer<Elephant, ElephantRende
     }
 
     @Override
-    protected float getShadowRadius(ElephantRenderState renderState) {
+    protected float getShadowRadius(@NotNull ElephantRenderState renderState) {
         return super.getShadowRadius(renderState) * 2.4F;
     }
 }

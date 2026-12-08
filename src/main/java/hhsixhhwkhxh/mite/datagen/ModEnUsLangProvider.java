@@ -334,5 +334,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModEntityTypes.CONFUSED_CREEPER.get(), "Confused Creeper");
         add(ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(), "Confused Creeper Spawn Egg");
+
+        add(ModEntityTypes.SPLITTING_CREEPER.get(), "Splitting Creeper");
+        add(ModItems.SPLITTING_CREEPER_SPAWN_EGG.get(), "Splitting Creeper Spawn Egg");
+
+        add(ModEntityTypes.SMALL_CREEPER.get(), "Small Creeper");
     }
 }

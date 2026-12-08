@@ -260,8 +260,15 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
         );
 
 
+        addVanillaCreeperLoot(ModEntityTypes.CONFUSED_CREEPER.get(), holdergetter);
+        addVanillaCreeperLoot(ModEntityTypes.SPLITTING_CREEPER.get(), holdergetter);
+        addVanillaCreeperLoot(ModEntityTypes.SMALL_CREEPER.get(), holdergetter);
+
+    }
+
+    private void addVanillaCreeperLoot(EntityType<?> entityType, HolderGetter<EntityType<?>> holdergetter){
         this.add(
-                ModEntityTypes.CONFUSED_CREEPER.get(),
+                entityType,
                 LootTable.lootTable()
                         .withPool(
                                 LootPool.lootPool()

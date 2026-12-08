@@ -1,16 +1,17 @@
 package hhsixhhwkhxh.mite.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import hhsixhhwkhxh.mite.entity.AbstractCreeper;
+import hhsixhhwkhxh.mite.entity.state.ElephantRenderState;
 import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.monster.Creeper;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class AbstractCreeperRenderer<C extends Creeper, R extends CreeperRenderState, M extends CreeperModel> extends MobRenderer<C, R, M> {
+public abstract class AbstractCreeperRenderer<C extends AbstractCreeper, R extends CreeperRenderState, M extends CreeperModel> extends MobRenderer<C, R, M> {
 
     public AbstractCreeperRenderer(EntityRendererProvider.Context context,M CreeperModel) {
         super(context, CreeperModel, 0.5F);
@@ -41,5 +42,10 @@ public abstract class AbstractCreeperRenderer<C extends Creeper, R extends Creep
         super.extractRenderState(creeper, creeperRenderState, partialTick);
         creeperRenderState.swelling = creeper.getSwelling(partialTick);
         creeperRenderState.isPowered = creeper.isPowered();
+    }
+
+    @Override
+    protected float getShadowRadius(@NotNull R creeperRenderState) {
+        return super.getShadowRadius(creeperRenderState);
     }
 }

@@ -334,5 +334,10 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
         add(ModEntityTypes.CONFUSED_CREEPER.get(), "错乱苦力怕");
         add(ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(), "错乱苦力怕刷怪蛋");
+
+        add(ModEntityTypes.SPLITTING_CREEPER.get(), "分裂苦力怕");
+        add(ModItems.SPLITTING_CREEPER_SPAWN_EGG.get(), "分裂苦力怕刷怪蛋");
+
+        add(ModEntityTypes.SMALL_CREEPER.get(), "小苦力怕");
     }
 }
