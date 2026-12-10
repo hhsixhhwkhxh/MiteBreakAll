@@ -339,5 +339,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.SPLITTING_CREEPER_SPAWN_EGG.get(), "Splitting Creeper Spawn Egg");
 
         add(ModEntityTypes.SMALL_CREEPER.get(), "Small Creeper");
+
+        add(ModEntityTypes.SNOW_CREEPER.get(), "Snow Creeper");
+        add(ModItems.SNOW_CREEPER_SPAWN_EGG.get(), "Snow Creeper Spawn Egg");
+
+        add(ModBlocks.DRY_ICE.get(), "Dry Ice");
     }
 }

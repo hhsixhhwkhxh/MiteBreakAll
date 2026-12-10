@@ -26,6 +26,7 @@ import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +36,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -240,20 +242,54 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.CONFUSED_CREEPER.get(), ConfusedCreeper.createAttributes().build());
         event.put(ModEntityTypes.SPLITTING_CREEPER.get(), SplittingCreeper.createAttributes().build());
         event.put(ModEntityTypes.SMALL_CREEPER.get(), SmallCreeper.createAttributes().build());
+        event.put(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeper.createAttributes().build());
     }
 
     @SubscribeEvent
     public void onPlayerHurtByExplosion(ExplosionEvent.Detonate event){
         Entity sourceEntity = event.getExplosion().getDirectSourceEntity();
-        if(!(sourceEntity instanceof ConfusedCreeper)){
+        if(!(sourceEntity instanceof AbstractCreeper)){
             return;
         }
 
-        event.getAffectedEntities().forEach(entity -> {
-            if(entity instanceof Player player){
-                Collections.shuffle(player.getInventory().getNonEquipmentItems());
+        switch (sourceEntity){
+            case ConfusedCreeper confusedCreeper -> {
+                event.getAffectedEntities().forEach(entity -> {
+                    if(entity instanceof Player player){
+                        Collections.shuffle(player.getInventory().getNonEquipmentItems());
+                    }
+                });
             }
-        });
+            case SnowCreeper snowCreeper -> {
+                event.getAffectedBlocks().clear();
+                event.getAffectedEntities().forEach(entity -> {
+                    if(entity instanceof Player player){
+                        BlockPos playerPos = player.blockPosition();
+                        BlockPos.MutableBlockPos icePos = playerPos.mutable();
+                        for (int offsetY = -1; offsetY <= 2; offsetY++) {
+                            for (int offsetX = -3; offsetX <= 3; offsetX++) {
+                                for (int offsetZ = -3; offsetZ <= 3; offsetZ++) {
+
+                                    if((offsetY!=-1&&offsetY!=2) && (offsetX!=-3&&offsetX!=3) && (offsetZ!=-3&&offsetZ!=3)){
+                                        continue;
+                                    }
+
+                                    icePos = icePos.setWithOffset(playerPos, offsetX, offsetY, offsetZ);
+
+                                    if(snowCreeper.level().getBlockState(icePos).isAir()){
+                                        snowCreeper.level().setBlockAndUpdate(icePos, ModBlocks.DRY_ICE.get().defaultBlockState());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            default -> {
+            }
+        }
+
+
     }
 
 

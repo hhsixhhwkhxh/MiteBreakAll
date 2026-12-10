@@ -339,5 +339,10 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.SPLITTING_CREEPER_SPAWN_EGG.get(), "分裂苦力怕刷怪蛋");
 
         add(ModEntityTypes.SMALL_CREEPER.get(), "小苦力怕");
+
+        add(ModEntityTypes.SNOW_CREEPER.get(), "雪原苦力怕");
+        add(ModItems.SNOW_CREEPER_SPAWN_EGG.get(), "雪原苦力怕刷怪蛋");
+
+        add(ModBlocks.DRY_ICE.get(), "干冰");
     }
 }

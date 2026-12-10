@@ -377,6 +377,8 @@ public class ModItems {
 
     public static final DeferredItem<Item> SPLITTING_CREEPER_SPAWN_EGG = ITEMS.registerItem("splitting_creeper_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SPLITTING_CREEPER.get(), properties));
 
+    public static final DeferredItem<Item> SNOW_CREEPER_SPAWN_EGG = ITEMS.registerItem("snow_creeper_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SNOW_CREEPER.get(), properties));
+
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(
             Map.entry(Items.WOODEN_SHOVEL,

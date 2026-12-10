@@ -292,9 +292,9 @@ public class ModModelProvider extends ModelProvider {
         createLargeFurnaceCore(blockModels,ModBlocks.OBSIDIAN_FURNACE_CORE.get(),"obsidian");
         createLargeFurnaceCore(blockModels,ModBlocks.NETHERRACK_FURNACE_CORE.get(),"netherrack");
 
-        createWallBlockWrapper(blockModels,Blocks.COBBLESTONE,ModBlocks.COBBLESTONE_WRAPPER_BLOCK.get());
-        createWallBlockWrapper(blockModels,Blocks.OBSIDIAN,ModBlocks.OBSIDIAN_WRAPPER_BLOCK.get());
-        createWallBlockWrapper(blockModels,Blocks.NETHERRACK,ModBlocks.NETHERRACK_WRAPPER_BLOCK.get());
+        useVanillaBlockTexture(blockModels,Blocks.COBBLESTONE,ModBlocks.COBBLESTONE_WRAPPER_BLOCK.get());
+        useVanillaBlockTexture(blockModels,Blocks.OBSIDIAN,ModBlocks.OBSIDIAN_WRAPPER_BLOCK.get());
+        useVanillaBlockTexture(blockModels,Blocks.NETHERRACK,ModBlocks.NETHERRACK_WRAPPER_BLOCK.get());
 
         blockModels.registerSimpleFlatItemModel(ModItems.OBSIDIAN_INGOT_MOULD.get());
 
@@ -344,6 +344,11 @@ public class ModModelProvider extends ModelProvider {
 
         generateSimpleFlatItem(blockModels,ModItems.CONFUSED_CREEPER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
         generateSimpleFlatItem(blockModels,ModItems.SPLITTING_CREEPER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+
+        generateSimpleFlatItem(blockModels, ModItems.SNOW_CREEPER_SPAWN_EGG.get(), FolderType.SPAWN_EGG);
+        useVanillaBlockTexture(blockModels, Blocks.ICE, ModBlocks.DRY_ICE.get());
+
+
     }
 
     public enum FolderType{
@@ -639,7 +644,7 @@ public class ModModelProvider extends ModelProvider {
 
     }
 
-    public void createWallBlockWrapper(BlockModelGenerators blockModels, Block vanillaBlock, Block modBlock){
+    public void useVanillaBlockTexture(BlockModelGenerators blockModels, Block vanillaBlock, Block modBlock){
         TexturedModel texturedModel = TexturedModel.CUBE.get(vanillaBlock);
 
         Function<ResourceLocation, TextureMapping> textureMappingGetter = (TextureMapping::cube);

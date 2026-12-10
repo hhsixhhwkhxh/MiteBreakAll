@@ -72,6 +72,11 @@ public class ModEntityTypes {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "small_creeper")))
     );
 
+    public static final Supplier<EntityType<SnowCreeper>> SNOW_CREEPER = ENTITY_TYPES.register(
+            "snow_creeper", ()-> EntityType.Builder.of(SnowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "snow_creeper")))
+    );
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
     }

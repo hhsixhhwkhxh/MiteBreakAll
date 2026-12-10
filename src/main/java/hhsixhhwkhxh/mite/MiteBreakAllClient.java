@@ -85,7 +85,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.CONFUSED_CREEPER.get(), ConfusedCreeperRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPLITTING_CREEPER.get(), SplittingCreeperRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SMALL_CREEPER.get(), SmallCreeperRenderer::new);
-
+        event.registerEntityRenderer(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeperRenderer::new);
     }
 
 }

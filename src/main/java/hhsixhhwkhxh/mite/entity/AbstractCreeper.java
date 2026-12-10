@@ -279,19 +279,5 @@ public abstract class AbstractCreeper extends Monster {
         this.droppedSkulls++;
     }
 
-    public int getExplosionRadius() {
-        return explosionRadius;
-    }
 
-    public void setExplosionRadius(int explosionRadius) {
-        this.explosionRadius = explosionRadius;
-    }
-
-    public int getMaxSwell() {
-        return maxSwell;
-    }
-
-    public void setMaxSwell(int maxSwell) {
-        this.maxSwell = maxSwell;
-    }
 }

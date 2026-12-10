@@ -3,6 +3,7 @@ package hhsixhhwkhxh.mite.block;
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import hhsixhhwkhxh.mite.item.ModItems;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -91,6 +92,20 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(0.4F)
                     .sound(SoundType.NETHERRACK)
+    );
+
+    public static final DeferredBlock<Block> DRY_ICE = registerBlock(
+            "dry_ice",
+            DryIceBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE)
+                    .friction(0.98F)
+                    .randomTicks()
+                    .strength(0.5F)
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isValidSpawn((blockState, blockGetter, blockPos, entityType) -> entityType == EntityType.POLAR_BEAR)
+                    .isRedstoneConductor((blockState, blockGetter, blockPos)->false)
     );
 
 

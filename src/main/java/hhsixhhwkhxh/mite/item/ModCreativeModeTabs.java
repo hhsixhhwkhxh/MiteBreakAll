@@ -290,6 +290,9 @@ public class ModCreativeModeTabs {
 
             output.accept(ModItems.SPLITTING_CREEPER_SPAWN_EGG);
 
+            output.accept(ModItems.SNOW_CREEPER_SPAWN_EGG);
+            output.accept(ModBlocks.DRY_ICE);
+
         }).build();
     });
 

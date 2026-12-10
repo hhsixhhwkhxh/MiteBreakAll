@@ -98,6 +98,8 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         this.dropOther(ModBlocks.COBBLESTONE_WRAPPER_BLOCK.get(), Blocks.COBBLESTONE.asItem());
         this.dropOther(ModBlocks.OBSIDIAN_WRAPPER_BLOCK.get(), Blocks.OBSIDIAN.asItem());
         this.dropOther(ModBlocks.NETHERRACK_WRAPPER_BLOCK.get(), Blocks.NETHERRACK.asItem());
+
+        this.dropWhenSilkTouch(ModBlocks.DRY_ICE.get());
     }
 
     @Override

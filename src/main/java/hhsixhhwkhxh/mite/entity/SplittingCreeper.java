@@ -20,7 +20,7 @@ public class SplittingCreeper extends AbstractCreeper {
 
             int childCount = 2 + this.random.nextInt(3);
             PlayerTeam playerteam = this.getTeam();
-
+            var target = getTarget();
 
             this.preventConversionSpawns = true;
             for (int index = 0; index < childCount; index++) {
@@ -32,6 +32,10 @@ public class SplittingCreeper extends AbstractCreeper {
                         }
                 );
                 if (smallCreeper != null) {
+
+                    if(target != null){
+                        smallCreeper.setTarget(target);
+                    }
                     this.level().addFreshEntity(smallCreeper);
                 }
             }

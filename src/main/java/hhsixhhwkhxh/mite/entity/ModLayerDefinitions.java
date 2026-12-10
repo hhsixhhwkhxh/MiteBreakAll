@@ -117,5 +117,10 @@ public class ModLayerDefinitions {
                 ()->CreeperModel.createBodyLayer(CubeDeformation.NONE).apply(HumanoidModel.BABY_TRANSFORMER)
         );
 
+        event.registerLayerDefinition(
+                ModModelLayers.SNOW_CREEPER,
+                ()->CreeperModel.createBodyLayer(CubeDeformation.NONE)
+        );
+
     }
 }
