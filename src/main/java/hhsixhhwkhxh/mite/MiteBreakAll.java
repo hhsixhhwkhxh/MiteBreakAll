@@ -9,6 +9,7 @@ import hhsixhhwkhxh.mite.datacomponent.Moisture;
 import hhsixhhwkhxh.mite.datacomponent.ReachBonus;
 import hhsixhhwkhxh.mite.entity.*;
 import hhsixhhwkhxh.mite.entity.model.*;
+import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
 import hhsixhhwkhxh.mite.item.ModCreativeModeTabs;
 import hhsixhhwkhxh.mite.packet.ClientboundSetWaterLevelPacket;
 import hhsixhhwkhxh.mite.packet.ClientboundSetVitalStatMaxValuePacket;
@@ -243,6 +244,8 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.SPLITTING_CREEPER.get(), SplittingCreeper.createAttributes().build());
         event.put(ModEntityTypes.SMALL_CREEPER.get(), SmallCreeper.createAttributes().build());
         event.put(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeper.createAttributes().build());
+        event.put(ModEntityTypes.BIOME_SPIDER.get(), BiomeSpider.createAttributes().build());
+        //event.put(ModEntityTypes.COBWEB.get(), ThrownCobweb.createAttributes().build());
     }
 
     @SubscribeEvent

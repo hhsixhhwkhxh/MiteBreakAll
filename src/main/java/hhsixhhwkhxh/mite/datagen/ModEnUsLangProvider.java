@@ -344,5 +344,9 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.SNOW_CREEPER_SPAWN_EGG.get(), "Snow Creeper Spawn Egg");
 
         add(ModBlocks.DRY_ICE.get(), "Dry Ice");
+
+        add(ModEntityTypes.BIOME_SPIDER.get(), "Biome Spider");
+        add(ModItems.PLAIN_SPIDER_SPAWN_EGG.get(), "Plain Spider Spawn Egg");
+        add(ModItems.SNOW_SPIDER_SPAWN_EGG.get(), "Snow Spider Spawn Egg");
     }
 }

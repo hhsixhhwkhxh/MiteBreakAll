@@ -4,6 +4,7 @@ import hhsixhhwkhxh.mite.entity.model.*;
 import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.SpiderModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.world.entity.monster.Creeper;
@@ -120,6 +121,11 @@ public class ModLayerDefinitions {
         event.registerLayerDefinition(
                 ModModelLayers.SNOW_CREEPER,
                 ()->CreeperModel.createBodyLayer(CubeDeformation.NONE)
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.BIOME_SPIDER,
+                SpiderModel::createSpiderBodyLayer
         );
 
     }

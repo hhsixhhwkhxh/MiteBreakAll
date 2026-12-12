@@ -3,11 +3,13 @@ package hhsixhhwkhxh.mite;
 import hhsixhhwkhxh.mite.datacomponent.DeprecatedMarker;
 import hhsixhhwkhxh.mite.datacomponent.ModDataComponents;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
+import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
 import hhsixhhwkhxh.mite.entity.renderer.*;
 import hhsixhhwkhxh.mite.packet.ModClientPayloadHandler;
 import hhsixhhwkhxh.mite.packet.ClientboundSetVitalStatMaxValuePacket;
 import hhsixhhwkhxh.mite.packet.ClientboundSetWaterLevelPacket;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -86,6 +88,8 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.SPLITTING_CREEPER.get(), SplittingCreeperRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SMALL_CREEPER.get(), SmallCreeperRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeperRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.BIOME_SPIDER.get(), BiomeSpiderRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.COBWEB.get(), ThrownItemRenderer::new);
     }
 
 }

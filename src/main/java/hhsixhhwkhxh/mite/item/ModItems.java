@@ -5,6 +5,7 @@ import hhsixhhwkhxh.mite.custom.MaterialFamilyType;
 import hhsixhhwkhxh.mite.custom.ModSpawnEggItem;
 import hhsixhhwkhxh.mite.datacomponent.*;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
+import hhsixhhwkhxh.mite.entity.variant.SpiderVariant;
 import hhsixhhwkhxh.mite.entity.variant.ZombieVariant;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
@@ -378,6 +379,9 @@ public class ModItems {
     public static final DeferredItem<Item> SPLITTING_CREEPER_SPAWN_EGG = ITEMS.registerItem("splitting_creeper_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SPLITTING_CREEPER.get(), properties));
 
     public static final DeferredItem<Item> SNOW_CREEPER_SPAWN_EGG = ITEMS.registerItem("snow_creeper_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.SNOW_CREEPER.get(), properties));
+
+    public static final DeferredItem<Item> PLAIN_SPIDER_SPAWN_EGG = ITEMS.registerItem("plain_spider_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_SPIDER.get(), biomeSpider -> {biomeSpider.setVariant(SpiderVariant.PLAIN);}, properties));
+    public static final DeferredItem<Item> SNOW_SPIDER_SPAWN_EGG = ITEMS.registerItem("snow_spider_spawn_egg", properties -> new ModSpawnEggItem<>(ModEntityTypes.BIOME_SPIDER.get(), biomeSpider -> {biomeSpider.setVariant(SpiderVariant.SNOW);}, properties));
 
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(

@@ -344,5 +344,9 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.SNOW_CREEPER_SPAWN_EGG.get(), "雪原苦力怕刷怪蛋");
 
         add(ModBlocks.DRY_ICE.get(), "干冰");
+
+        add(ModEntityTypes.BIOME_SPIDER.get(), "群系蜘蛛");
+        add(ModItems.PLAIN_SPIDER_SPAWN_EGG.get(), "平原蜘蛛刷怪蛋");
+        add(ModItems.SNOW_SPIDER_SPAWN_EGG.get(), "雪原蜘蛛刷怪蛋");
     }
 }

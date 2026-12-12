@@ -293,6 +293,9 @@ public class ModCreativeModeTabs {
             output.accept(ModItems.SNOW_CREEPER_SPAWN_EGG);
             output.accept(ModBlocks.DRY_ICE);
 
+            output.accept(ModItems.PLAIN_SPIDER_SPAWN_EGG);
+            output.accept(ModItems.SNOW_SPIDER_SPAWN_EGG);
+
         }).build();
     });
 

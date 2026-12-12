@@ -23,8 +23,8 @@ public class PlayerWaterData {
     public void readAdditionalSaveData(ValueInput input) {
         this.tickTimer = input.getIntOr("waterTickTimer", 0);
         this.exhaustionLevel = input.getFloatOr("waterExhaustionLevel", 0.0F);
-        this.maxWaterLevel = input.getIntOr("waterLevel", 6);
-        this.waterLevel = input.getIntOr("maxWaterLevel", maxWaterLevel);
+        this.waterLevel = input.getIntOr("waterLevel", 6);
+        this.maxWaterLevel = input.getIntOr("maxWaterLevel", maxWaterLevel);
     }
 
     public void addAdditionalSaveData(ValueOutput output) {

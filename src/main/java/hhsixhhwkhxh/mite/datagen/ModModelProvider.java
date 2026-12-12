@@ -348,7 +348,8 @@ public class ModModelProvider extends ModelProvider {
         generateSimpleFlatItem(blockModels, ModItems.SNOW_CREEPER_SPAWN_EGG.get(), FolderType.SPAWN_EGG);
         useVanillaBlockTexture(blockModels, Blocks.ICE, ModBlocks.DRY_ICE.get());
 
-
+        generateSimpleFlatItem(blockModels,ModItems.PLAIN_SPIDER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+        generateSimpleFlatItem(blockModels,ModItems.SNOW_SPIDER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
     }
 
     public enum FolderType{

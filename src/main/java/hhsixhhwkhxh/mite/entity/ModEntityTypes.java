@@ -1,13 +1,12 @@
 package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
+import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.monster.Creeper;
-import net.minecraft.world.entity.monster.Zombie;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -75,6 +74,17 @@ public class ModEntityTypes {
     public static final Supplier<EntityType<SnowCreeper>> SNOW_CREEPER = ENTITY_TYPES.register(
             "snow_creeper", ()-> EntityType.Builder.of(SnowCreeper::new, MobCategory.MONSTER).sized(0.6F, 1.7F).clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "snow_creeper")))
+    );
+
+    public static final Supplier<EntityType<BiomeSpider>> BIOME_SPIDER = ENTITY_TYPES.register(
+            "biome_spider",
+            ()->EntityType.Builder.of(BiomeSpider::new, MobCategory.MONSTER).sized(1.4F, 0.9F).eyeHeight(0.65F).passengerAttachments(0.765F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "biome_spider")))
+    );
+
+    public static final Supplier<EntityType<ThrownCobweb>> COBWEB = ENTITY_TYPES.register(
+            "cobweb", ()->EntityType.Builder.<ThrownCobweb>of(ThrownCobweb::new, MobCategory.MISC).noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "cobweb")))
     );
 
     public static void register(IEventBus eventBus){

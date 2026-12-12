@@ -264,6 +264,8 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
         addVanillaCreeperLoot(ModEntityTypes.SPLITTING_CREEPER.get(), holdergetter);
         addVanillaCreeperLoot(ModEntityTypes.SMALL_CREEPER.get(), holdergetter);
         addVanillaCreeperLoot(ModEntityTypes.SNOW_CREEPER.get(), holdergetter);
+
+        addVanillaSpiderLoot(ModEntityTypes.BIOME_SPIDER.get());
     }
 
     private void addVanillaCreeperLoot(EntityType<?> entityType, HolderGetter<EntityType<?>> holdergetter){
@@ -287,6 +289,32 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
                                                         LootContext.EntityTarget.ATTACKER, EntityPredicate.Builder.entity().of(holdergetter, EntityTypeTags.SKELETONS)
                                                 )
                                         )
+                        )
+        );
+    }
+
+    private void addVanillaSpiderLoot(EntityType<?> entityType){
+        this.add(
+                entityType,
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(Items.STRING)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
+                        )
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(Items.SPIDER_EYE)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(-1.0F, 1.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
+                                        .when(LootItemKilledByPlayerCondition.killedByPlayer())
                         )
         );
     }
