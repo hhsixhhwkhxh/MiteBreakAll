@@ -1,6 +1,8 @@
 package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
+import hhsixhhwkhxh.mite.Utils;
+import hhsixhhwkhxh.mite.custom.SpiderBaseData;
 import hhsixhhwkhxh.mite.entity.goal.RangedWebAttackGoal;
 import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
 import net.minecraft.core.BlockPos;
@@ -19,6 +21,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -26,6 +29,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
+import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.entity.monster.Monster;
@@ -44,6 +48,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class AbstractSpider extends Monster {
     private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(AbstractSpider.class, EntityDataSerializers.BYTE);
@@ -54,6 +60,8 @@ public abstract class AbstractSpider extends Monster {
     private static final float SPIDER_SPECIAL_EFFECT_CHANCE = 0.1F;
 
     protected final RangedWebAttackGoal<AbstractSpider> webAttackGoal = new RangedWebAttackGoal<>(this, 1F, 8F);
+
+    private int dropExp = 0;
 
     public AbstractSpider(EntityType<? extends AbstractSpider> entityType, Level level) {
         super(entityType, level);
@@ -71,8 +79,9 @@ public abstract class AbstractSpider extends Monster {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new AbstractSpider.SpiderTargetGoal<>(this, Player.class));
-        this.targetSelector.addGoal(3, new AbstractSpider.SpiderTargetGoal<>(this, IronGolem.class));
+        this.targetSelector.addGoal(2, new AbstractSpider.SpiderTargetGoal<>(this, Chicken.class));
+        this.targetSelector.addGoal(3, new AbstractSpider.SpiderTargetGoal<>(this, Player.class));
+        this.targetSelector.addGoal(4, new AbstractSpider.SpiderTargetGoal<>(this, IronGolem.class));
     }
 
     @Override
@@ -88,8 +97,17 @@ public abstract class AbstractSpider extends Monster {
         builder.define(DATA_ATTACK_TIME, getAttackIntervalMin());
     }
 
-    public abstract int getDefaultWebCount();
-    public abstract int getAttackIntervalMin();
+
+    public int getDefaultWebCount() {
+        if(getRandom().nextBoolean()){
+            return 1 + getRandom().nextInt(2);
+        }
+        return 0;
+    }
+
+    public int getAttackIntervalMin() {
+        return 120;
+    }
 
     public int getWebCount(){
         return this.entityData.get(DATA_WEB_COUNT);
@@ -126,8 +144,13 @@ public abstract class AbstractSpider extends Monster {
         }
     }
 
+    @Override
+    protected int getBaseExperienceReward(@NotNull ServerLevel level) {
+        return dropExp;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 16.0).add(Attributes.MOVEMENT_SPEED, 0.3F);
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 0).add(Attributes.ATTACK_DAMAGE, 0).add(Attributes.MOVEMENT_SPEED, 0.3F);
     }
 
     @Override
@@ -160,6 +183,15 @@ public abstract class AbstractSpider extends Monster {
         if (!state.is(Blocks.COBWEB)) {
             super.makeStuckInBlock(state, motionMultiplier);
         }
+    }
+
+    @Override
+    protected void dropFromLootTable(@NotNull ServerLevel level, @NotNull DamageSource damageSource, boolean playerKill) {
+
+        if(getWebCount() > 0){
+            spawnAtLocation(level, new ItemStack(Items.STRING, getWebCount()));
+        }
+        super.dropFromLootTable(level, damageSource, playerKill);
     }
 
     @Override
@@ -214,6 +246,22 @@ public abstract class AbstractSpider extends Monster {
         this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
     }
 
+    protected SpiderBaseData getSpiderBaseData(){
+        if(!Utils.isHardDifficulty(level())){
+            return new SpiderBaseData(12,4,5);
+        }
+
+        if(Utils.inUnderground(level())){
+            return new SpiderBaseData(25,8,25);
+        }
+
+        if(getY() >= 0){
+            return new SpiderBaseData(12,4,15);
+        }
+
+        return new SpiderBaseData(15,6,15);
+    }
+
     @Nullable
     @Override
     public SpawnGroupData finalizeSpawn(
@@ -232,7 +280,7 @@ public abstract class AbstractSpider extends Monster {
 
         if (spawnGroupData == null) {
             spawnGroupData = new AbstractSpider.SpiderEffectsGroupData();
-            if (level.getDifficulty() == Difficulty.HARD && randomsource.nextFloat() < 0.1F * difficulty.getSpecialMultiplier()) {
+            if (level.getDifficulty() == Difficulty.HARD && randomsource.nextFloat() < SPIDER_SPECIAL_EFFECT_CHANCE * difficulty.getSpecialMultiplier()) {
                 ((AbstractSpider.SpiderEffectsGroupData)spawnGroupData).setRandomEffect(randomsource);
             }
         }
@@ -245,6 +293,10 @@ public abstract class AbstractSpider extends Monster {
         }
 
         this.entityData.set(DATA_WEB_COUNT, getDefaultWebCount());
+
+        getSpiderBaseData().apply(this);
+
+
         //MiteBreakAll.LOGGER.info("web count={}",getWebCount());
 
         return spawnGroupData;
@@ -253,6 +305,10 @@ public abstract class AbstractSpider extends Monster {
     @Override
     public @NotNull Vec3 getVehicleAttachmentPoint(Entity entity) {
         return entity.getBbWidth() <= this.getBbWidth() ? new Vec3(0.0, 0.3125 * this.getScale(), 0.0) : super.getVehicleAttachmentPoint(entity);
+    }
+
+    public void setDropExp(int dropExp) {
+        this.dropExp = dropExp;
     }
 
     static class SpiderAttackGoal extends MeleeAttackGoal {
@@ -302,8 +358,8 @@ public abstract class AbstractSpider extends Monster {
 
         @Override
         public boolean canUse() {
-            float f = this.mob.getLightLevelDependentMagicValue();
-            return f >= 0.5F ? false : super.canUse();
+            float magicValue = this.mob.getLightLevelDependentMagicValue();
+            return (magicValue < 0.5F || mob.getHealth() < mob.getMaxHealth()) && super.canUse();
         }
     }
 }

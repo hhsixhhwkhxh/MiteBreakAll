@@ -27,19 +27,6 @@ public class BiomeSpider extends AbstractSpider {
     }
 
     @Override
-    public int getDefaultWebCount() {
-        if(getRandom().nextBoolean()){
-            return 1 + getRandom().nextInt(2);
-        }
-        return 0;
-    }
-
-    @Override
-    public int getAttackIntervalMin() {
-        return 120;
-    }
-
-    @Override
     protected void addAdditionalSaveData(@NotNull ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putInt("variant_id", entityData.get(DATA_VARIANT_ID));

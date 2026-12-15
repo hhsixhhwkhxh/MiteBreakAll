@@ -348,5 +348,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModEntityTypes.BIOME_SPIDER.get(), "群系蜘蛛");
         add(ModItems.PLAIN_SPIDER_SPAWN_EGG.get(), "平原蜘蛛刷怪蛋");
         add(ModItems.SNOW_SPIDER_SPAWN_EGG.get(), "雪原蜘蛛刷怪蛋");
+
+        add(ModEntityTypes.WOOD_SPIDER.get(), "木蜘蛛");
+        add(ModItems.WOOD_SPIDER_SPAWN_EGG.get(), "木蜘蛛刷怪蛋");
     }
 }

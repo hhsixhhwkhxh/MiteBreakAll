@@ -348,5 +348,8 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModEntityTypes.BIOME_SPIDER.get(), "Biome Spider");
         add(ModItems.PLAIN_SPIDER_SPAWN_EGG.get(), "Plain Spider Spawn Egg");
         add(ModItems.SNOW_SPIDER_SPAWN_EGG.get(), "Snow Spider Spawn Egg");
+
+        add(ModEntityTypes.WOOD_SPIDER.get(), "Wood Spider");
+        add(ModItems.WOOD_SPIDER_SPAWN_EGG.get(), "Wood Spider Spawn Egg");
     }
 }

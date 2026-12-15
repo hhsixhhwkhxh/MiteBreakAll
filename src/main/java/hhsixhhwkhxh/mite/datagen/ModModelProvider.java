@@ -350,6 +350,8 @@ public class ModModelProvider extends ModelProvider {
 
         generateSimpleFlatItem(blockModels,ModItems.PLAIN_SPIDER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
         generateSimpleFlatItem(blockModels,ModItems.SNOW_SPIDER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
+
+        generateSimpleFlatItem(blockModels,ModItems.WOOD_SPIDER_SPAWN_EGG.get(),FolderType.SPAWN_EGG);
     }
 
     public enum FolderType{

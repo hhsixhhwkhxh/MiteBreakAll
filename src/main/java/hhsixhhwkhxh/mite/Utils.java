@@ -248,6 +248,12 @@ public final class Utils {
         return (difficulty.equals(Difficulty.HARD) || difficulty.equals(Difficulty.NORMAL));
     }
 
+    public static boolean inUnderground(Level level){
+        //TODO 添加地下世界维度
+        //level.dimension().equals(Level.NETHER);
+        return false;
+    }
+
     public static boolean isLegacySolid(BlockState state, BlockGetter level, BlockPos pos) {
         return state.isCollisionShapeFullBlock(level, pos) && state.isSuffocating(level, pos);
     }

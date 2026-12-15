@@ -39,6 +39,8 @@ public class ModModelLayers {
 
     public static final ModelLayerLocation BIOME_SPIDER = register("biome_spider");
 
+    public static final ModelLayerLocation WOOD_SPIDER = register("wood_spider");
+
     private static ModelLayerLocation registerInnerArmor(String path) {
         return register(path, "inner_armor");
     }

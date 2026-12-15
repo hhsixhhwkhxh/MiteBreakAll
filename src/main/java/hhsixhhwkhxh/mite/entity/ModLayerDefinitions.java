@@ -128,5 +128,10 @@ public class ModLayerDefinitions {
                 SpiderModel::createSpiderBodyLayer
         );
 
+        event.registerLayerDefinition(
+                ModModelLayers.WOOD_SPIDER,
+                SpiderModel::createSpiderBodyLayer
+        );
+
     }
 }

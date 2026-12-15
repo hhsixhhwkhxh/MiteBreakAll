@@ -246,6 +246,7 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeper.createAttributes().build());
         event.put(ModEntityTypes.BIOME_SPIDER.get(), BiomeSpider.createAttributes().build());
         //event.put(ModEntityTypes.COBWEB.get(), ThrownCobweb.createAttributes().build());
+        event.put(ModEntityTypes.WOOD_SPIDER.get(), WoodSpider.createAttributes().build());
     }
 
     @SubscribeEvent

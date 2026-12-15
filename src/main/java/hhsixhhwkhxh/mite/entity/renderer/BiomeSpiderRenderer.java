@@ -2,15 +2,15 @@ package hhsixhhwkhxh.mite.entity.renderer;
 
 import hhsixhhwkhxh.mite.entity.BiomeSpider;
 import hhsixhhwkhxh.mite.entity.ModModelLayers;
+import hhsixhhwkhxh.mite.entity.model.VanillaSpiderModel;
 import hhsixhhwkhxh.mite.entity.state.BiomeSpiderRenderState;
-import net.minecraft.client.model.SpiderModel;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
-public class BiomeSpiderRenderer extends AbstractSpiderRenderer<BiomeSpider, BiomeSpiderRenderState, SpiderModel>{
+public class BiomeSpiderRenderer extends AbstractSpiderRenderer<BiomeSpider, BiomeSpiderRenderState, VanillaSpiderModel<BiomeSpiderRenderState>>{
     public BiomeSpiderRenderer(EntityRendererProvider.Context context) {
-        super(context, new SpiderModel(context.bakeLayer(ModModelLayers.BIOME_SPIDER)));
+        super(context, new VanillaSpiderModel<>(context.bakeLayer(ModModelLayers.BIOME_SPIDER)));
     }
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull BiomeSpiderRenderState renderState) {

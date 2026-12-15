@@ -90,6 +90,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.SNOW_CREEPER.get(), SnowCreeperRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BIOME_SPIDER.get(), BiomeSpiderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.COBWEB.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.WOOD_SPIDER.get(), WoodSpiderRenderer::new);
     }
 
 }
