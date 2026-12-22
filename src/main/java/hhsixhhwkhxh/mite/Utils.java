@@ -254,6 +254,10 @@ public final class Utils {
         return false;
     }
 
+    public static boolean inOverworld(Level level){
+        return level.dimension().equals(Level.OVERWORLD);
+    }
+
     public static boolean isLegacySolid(BlockState state, BlockGetter level, BlockPos pos) {
         return state.isCollisionShapeFullBlock(level, pos) && state.isSuffocating(level, pos);
     }

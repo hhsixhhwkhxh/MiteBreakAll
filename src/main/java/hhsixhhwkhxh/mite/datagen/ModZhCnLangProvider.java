@@ -351,5 +351,8 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
         add(ModEntityTypes.WOOD_SPIDER.get(), "木蜘蛛");
         add(ModItems.WOOD_SPIDER_SPAWN_EGG.get(), "木蜘蛛刷怪蛋");
+
+        add(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), "黑寡妇蜘蛛");
+        add(ModItems.BLACK_WIDOW_SPIDER_SPAWN_EGG.get(), "黑寡妇蜘蛛刷怪蛋");
     }
 }

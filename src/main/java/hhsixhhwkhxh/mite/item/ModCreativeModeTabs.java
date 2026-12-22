@@ -296,6 +296,8 @@ public class ModCreativeModeTabs {
             output.accept(ModItems.PLAIN_SPIDER_SPAWN_EGG);
             output.accept(ModItems.SNOW_SPIDER_SPAWN_EGG);
 
+            output.accept(ModItems.WOOD_SPIDER_SPAWN_EGG);
+            output.accept(ModItems.BLACK_WIDOW_SPIDER_SPAWN_EGG);
         }).build();
     });
 

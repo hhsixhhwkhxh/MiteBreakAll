@@ -13,9 +13,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
@@ -52,10 +50,10 @@ public class WoodSpider extends AbstractSpider{
 
     @Override
     protected SpiderBaseData getSpiderBaseData() {
-        if(!Utils.isHardDifficulty(level()) || !Utils.inUnderground(level())){
-            return new SpiderBaseData(6, 1, 5);
+        if(Utils.isHardDifficulty(level()) && Utils.inOverworld(level())){
+            return new SpiderBaseData(15, 3, 10);
         }
-        return new SpiderBaseData(15, 3, 10);
+        return new SpiderBaseData(6, 1, 5);
     }
 
     @Override
@@ -75,7 +73,7 @@ public class WoodSpider extends AbstractSpider{
                 attributeInstance.addPermanentModifier(FULL_FOLLOW_RANGE);
             }
 
-            MiteBreakAll.LOGGER.info("wood spider follow range extends = {}", Objects.requireNonNull(getAttribute(Attributes.FOLLOW_RANGE)).getValue());
+            //MiteBreakAll.LOGGER.info("wood spider follow range extends = {}", Objects.requireNonNull(getAttribute(Attributes.FOLLOW_RANGE)).getValue());
         }
         return super.hurtServer(level, damageSource, amount);
     }
@@ -90,11 +88,6 @@ public class WoodSpider extends AbstractSpider{
         return 1.2F;
     }
 
-    @Override
-    public @Nullable ItemEntity drop(@NotNull ItemStack stack, boolean randomizeMotion, boolean includeThrower) {
-        MiteBreakAll.LOGGER.info("drop stack = {}", stack);
-        return super.drop(stack, randomizeMotion, includeThrower);
-    }
 
 
 }
