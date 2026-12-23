@@ -142,5 +142,10 @@ public class ModLayerDefinitions {
                 ModModelLayers.DEMON_SPIDER,
                 SpiderModel::createSpiderBodyLayer
         );
+
+        event.registerLayerDefinition(
+                ModModelLayers.PHASE_SPIDER,
+                SpiderModel::createSpiderBodyLayer
+        );
     }
 }

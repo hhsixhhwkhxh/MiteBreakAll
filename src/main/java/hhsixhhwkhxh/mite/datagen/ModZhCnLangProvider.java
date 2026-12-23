@@ -364,5 +364,10 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
         add("entity.mite_break_all.abstract_spider.web_count", "蛛网数: %d");
         add("config.jade.plugin_mite_break_all.jade_plugin", "显示信息增强");
+
+        add(ModEntityTypes.PHASE_SPIDER.get(), "相位蜘蛛");
+        add(ModItems.PHASE_SPIDER_SPAWN_EGG.get(), "相位蜘蛛刷怪蛋");
+
+        add("entity.mite_break_all.phase_spider.dodge_charge", "闪避次数: %d/%d");
     }
 }

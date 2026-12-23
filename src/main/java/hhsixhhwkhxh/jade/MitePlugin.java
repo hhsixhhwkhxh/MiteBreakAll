@@ -14,10 +14,7 @@ public class MitePlugin implements IWailaPlugin {
 
     @Override
     public void register(IWailaCommonRegistration registration) {
-        registration.registerEntityDataProvider(
-                WebCountDataProvider.INSTANCE,
-                AbstractSpider.class
-        );
+
     }
 
     @Override

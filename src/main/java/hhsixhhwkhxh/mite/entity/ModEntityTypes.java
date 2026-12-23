@@ -105,6 +105,12 @@ public class ModEntityTypes {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "demon_spider")))
     );
 
+    public static final Supplier<EntityType<PhaseSpider>> PHASE_SPIDER = ENTITY_TYPES.register(
+            "phase_spider",
+            ()->EntityType.Builder.of(PhaseSpider::new, MobCategory.MONSTER).sized(1.4F, 0.9F).eyeHeight(0.65F).passengerAttachments(0.765F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "phase_spider")))
+    );
+
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);
     }

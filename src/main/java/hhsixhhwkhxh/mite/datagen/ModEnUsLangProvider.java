@@ -364,5 +364,10 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add("entity.mite_break_all.abstract_spider.web_count", "WebCount: %d");
         add("config.jade.plugin_mite_break_all.jade_plugin", "Enhanced Information Display");
+
+        add(ModEntityTypes.PHASE_SPIDER.get(), "Phase Spider");
+        add(ModItems.PHASE_SPIDER_SPAWN_EGG.get(), "Phase Spider Spawn Egg");
+
+        add("entity.mite_break_all.phase_spider.dodge_charge", "DodgeCharge: %d/%d");
     }
 }

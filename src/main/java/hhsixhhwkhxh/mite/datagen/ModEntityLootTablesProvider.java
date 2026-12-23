@@ -269,6 +269,7 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
         addSpiderLoot(ModEntityTypes.WOOD_SPIDER.get());
         addSpiderLoot(ModEntityTypes.BLACK_WIDOW_SPIDER.get());
         addSpiderLoot(ModEntityTypes.DEMON_SPIDER.get());
+        addSpiderLoot(ModEntityTypes.PHASE_SPIDER.get());
     }
 
     private void addVanillaCreeperLoot(EntityType<?> entityType, HolderGetter<EntityType<?>> holdergetter){
