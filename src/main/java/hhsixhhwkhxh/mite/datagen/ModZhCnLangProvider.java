@@ -354,5 +354,15 @@ public class ModZhCnLangProvider extends LanguageProvider {
 
         add(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), "黑寡妇蜘蛛");
         add(ModItems.BLACK_WIDOW_SPIDER_SPAWN_EGG.get(), "黑寡妇蜘蛛刷怪蛋");
+
+        add(ModEntityTypes.DEMON_SPIDER.get(), "恶魔蜘蛛");
+        add(ModItems.DEMON_SPIDER_SPAWN_EGG.get(), "恶魔蜘蛛刷怪蛋");
+
+        add("subtitles.entity.demon_spider.say","恶魔蜘蛛：嘶嘶");
+        add("subtitles.entity.demon_spider.death","恶魔蜘蛛：受伤");
+        add("subtitles.entity.demon_spider.hurt","恶魔蜘蛛：死亡");
+
+        add("entity.mite_break_all.abstract_spider.web_count", "蛛网数: %d");
+        add("config.jade.plugin_mite_break_all.jade_plugin", "显示信息增强");
     }
 }

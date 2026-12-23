@@ -92,6 +92,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.COBWEB.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.WOOD_SPIDER.get(), WoodSpiderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), BlackWidowSpiderRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.DEMON_SPIDER.get(), DemonSpiderRenderer::new);
     }
 
 }

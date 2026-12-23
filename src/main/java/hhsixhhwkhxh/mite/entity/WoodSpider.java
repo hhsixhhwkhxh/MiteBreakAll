@@ -31,18 +31,6 @@ public class WoodSpider extends AbstractSpider{
         super(entityType, level);
     }
 
-    @Override
-    public boolean doHurtTarget(@NotNull ServerLevel level, @NotNull Entity source) {
-        if (!super.doHurtTarget(level, source)) {
-            return false;
-        } else {
-            if (source instanceof LivingEntity livingEntity) {
-                livingEntity.addEffect(new MobEffectInstance(MobEffects.POISON, 100), this);
-            }
-
-            return true;
-        }
-    }
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 0).add(Attributes.ATTACK_DAMAGE, 0).add(Attributes.MOVEMENT_SPEED, 0.3F).add(Attributes.FOLLOW_RANGE, 0);
@@ -50,6 +38,7 @@ public class WoodSpider extends AbstractSpider{
 
     @Override
     protected SpiderBaseData getSpiderBaseData() {
+        setPoisoningDuration(100);
         if(Utils.isHardDifficulty(level()) && Utils.inOverworld(level())){
             return new SpiderBaseData(15, 3, 10);
         }

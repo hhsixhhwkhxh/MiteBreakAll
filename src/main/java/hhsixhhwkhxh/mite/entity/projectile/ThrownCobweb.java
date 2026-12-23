@@ -1,29 +1,26 @@
 package hhsixhhwkhxh.mite.entity.projectile;
 
+import hhsixhhwkhxh.mite.entity.AbstractSpider;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Vec3i;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.Optional;
 
 public class ThrownCobweb extends ThrowableItemProjectile {
     private static final EntityDimensions ZERO_SIZED_DIMENSIONS = EntityDimensions.fixed(0.0F, 0.0F);
+
+    private boolean hasPlaceWeb = false;
 
     public ThrownCobweb(EntityType<? extends ThrownCobweb> entityType, Level level) {
         super(entityType, level);
@@ -72,8 +69,11 @@ public class ThrownCobweb extends ThrowableItemProjectile {
             entity.setRemainingFireTicks(entity.getRemainingFireTicks() + 100);
         }
 
+        tryPlaceWeb(BlockPos.containing(entity.position()));
+
         result.getEntity().hurt(this.damageSources().thrown(this, this.getOwner()), 1.0F);
 
+        discard();
     }
 
     /**
@@ -91,14 +91,38 @@ public class ThrownCobweb extends ThrowableItemProjectile {
     }
 
     @Override
+    protected boolean canHitEntity(@NotNull Entity target) {
+        return (super.canHitEntity(target) && !(target instanceof AbstractSpider));
+    }
+
+    @Override
     protected @NotNull Item getDefaultItem() {
         return Items.COBWEB;
     }
 
     private void tryPlaceWeb(BlockPos blockPos){
+
+        if(hasPlaceWeb){
+            return;
+        }
+
         if(canPlaceWeb(blockPos)){
             level().setBlockAndUpdate(blockPos, Blocks.COBWEB.defaultBlockState());
+            hasPlaceWeb = true;
         }
+        if(isOnFire()){
+            for (int index = 0; index < 4; index++) {
+                Direction direction = Direction.from2DDataValue(index);
+                var surroundPos = blockPos.relative(direction);
+
+                if(canPlaceWeb(surroundPos)){
+                    level().setBlockAndUpdate(surroundPos, Blocks.FIRE.defaultBlockState());
+                }
+
+            }
+        }
+
+
     }
 
     protected boolean canPlaceWeb(BlockPos blockPos){

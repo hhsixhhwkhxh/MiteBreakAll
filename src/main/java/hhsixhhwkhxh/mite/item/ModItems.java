@@ -385,6 +385,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> WOOD_SPIDER_SPAWN_EGG = ITEMS.registerItem("wood_spider_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.WOOD_SPIDER.get(), properties));
     public static final DeferredItem<Item> BLACK_WIDOW_SPIDER_SPAWN_EGG = ITEMS.registerItem("black_widow_spider_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), properties));
+    public static final DeferredItem<Item> DEMON_SPIDER_SPAWN_EGG = ITEMS.registerItem("demon_spider_spawn_egg", properties -> new SpawnEggItem(ModEntityTypes.DEMON_SPIDER.get(), properties));
 
 
     public static final Map<Item, DeferredItem<Item>> proxyItemMap = Map.ofEntries(

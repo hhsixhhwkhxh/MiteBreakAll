@@ -354,5 +354,15 @@ public class ModEnUsLangProvider extends LanguageProvider {
 
         add(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), "Black Widow Spider");
         add(ModItems.BLACK_WIDOW_SPIDER_SPAWN_EGG.get(), "Black Widow Spider Spawn Egg");
+
+        add(ModEntityTypes.DEMON_SPIDER.get(), "Demon Spider");
+        add(ModItems.DEMON_SPIDER_SPAWN_EGG.get(), "Demon Spider Spawn Egg");
+
+        add("subtitles.entity.demon_spider.say","Demon Spider says");
+        add("subtitles.entity.demon_spider.death","Demon Spider dies");
+        add("subtitles.entity.demon_spider.hurt","Demon Spider hurts");
+
+        add("entity.mite_break_all.abstract_spider.web_count", "WebCount: %d");
+        add("config.jade.plugin_mite_break_all.jade_plugin", "Enhanced Information Display");
     }
 }

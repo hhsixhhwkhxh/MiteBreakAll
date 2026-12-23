@@ -68,6 +68,21 @@ public class ModSoundEvents {
             SoundEvent::createVariableRangeEvent
     );
 
+    public static final Supplier<SoundEvent> DEMON_SPIDER_SAY = SOUND_EVENTS.register(
+            "demon_spider_say",
+            SoundEvent::createVariableRangeEvent
+    );
+
+    public static final Supplier<SoundEvent> DEMON_SPIDER_HURT = SOUND_EVENTS.register(
+            "demon_spider_hurt",
+            SoundEvent::createVariableRangeEvent
+    );
+
+    public static final Supplier<SoundEvent> DEMON_SPIDER_DEATH = SOUND_EVENTS.register(
+            "demon_spider_death",
+            SoundEvent::createVariableRangeEvent
+    );
+
     public static void register(IEventBus eventBus){
         SOUND_EVENTS.register(eventBus);
     }

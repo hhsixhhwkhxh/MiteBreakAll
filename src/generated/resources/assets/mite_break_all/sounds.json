@@ -54,6 +54,27 @@
     ],
     "subtitle": "subtitles.entity.coyote.hurt"
   },
+  "demon_spider_death": {
+    "sounds": [
+      "mite_break_all:demon_spider/death"
+    ],
+    "subtitle": "subtitles.entity.demon_spider.death"
+  },
+  "demon_spider_hurt": {
+    "sounds": [
+      "mite_break_all:demon_spider/hurt1",
+      "mite_break_all:demon_spider/hurt2"
+    ],
+    "subtitle": "subtitles.entity.demon_spider.hurt"
+  },
+  "demon_spider_say": {
+    "sounds": [
+      "mite_break_all:demon_spider/say1",
+      "mite_break_all:demon_spider/say2",
+      "mite_break_all:demon_spider/say3"
+    ],
+    "subtitle": "subtitles.entity.demon_spider.say"
+  },
   "elephant_baby_idle": {
     "sounds": [
       "mite_break_all:elephant/baby_idle1",

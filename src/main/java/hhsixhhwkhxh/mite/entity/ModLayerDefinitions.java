@@ -137,5 +137,10 @@ public class ModLayerDefinitions {
                 ModModelLayers.BLACK_WIDOW_SPIDER,
                 SpiderModel::createSpiderBodyLayer
         );
+
+        event.registerLayerDefinition(
+                ModModelLayers.DEMON_SPIDER,
+                SpiderModel::createSpiderBodyLayer
+        );
     }
 }

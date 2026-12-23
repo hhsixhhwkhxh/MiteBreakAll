@@ -1,5 +1,6 @@
 package hhsixhhwkhxh.mite.entity;
 
+import com.google.common.util.concurrent.AtomicDouble;
 import hhsixhhwkhxh.mite.MiteBreakAll;
 import hhsixhhwkhxh.mite.Utils;
 import hhsixhhwkhxh.mite.custom.SpiderBaseData;
@@ -13,10 +14,12 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -40,16 +43,21 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.function.BiFunction;
 
 public abstract class AbstractSpider extends Monster {
     private static final EntityDataAccessor<Byte> DATA_FLAGS_ID = SynchedEntityData.defineId(AbstractSpider.class, EntityDataSerializers.BYTE);
@@ -62,6 +70,10 @@ public abstract class AbstractSpider extends Monster {
     protected final RangedWebAttackGoal<AbstractSpider> webAttackGoal = new RangedWebAttackGoal<>(this, 1F, 8F);
 
     private int dropExp = 0;
+
+    private BiFunction<Entity, AtomicDouble, Boolean> trueDamageChecker = null;
+
+    private int poisoningDuration = 0;
 
     public AbstractSpider(EntityType<? extends AbstractSpider> entityType, Level level) {
         super(entityType, level);
@@ -142,6 +154,19 @@ public abstract class AbstractSpider extends Monster {
             this.setClimbing(this.horizontalCollision);
             tryDecreaseAttackTime();
         }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        super.readAdditionalSaveData(input);
+        entityData.set(DATA_WEB_COUNT, input.getIntOr("web_count", 0));
+    }
+
+    @Override
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
+
+        output.putInt("web_count", getWebCount());
     }
 
     @Override
@@ -260,6 +285,60 @@ public abstract class AbstractSpider extends Monster {
         }
 
         return new SpiderBaseData(15,6,15);
+    }
+
+    public void setTrueDamageChecker(BiFunction<Entity, AtomicDouble, Boolean> trueDamageChecker) {
+        this.trueDamageChecker = trueDamageChecker;
+    }
+
+    public void setPoisoningDuration(int poisoningDuration) {
+        this.poisoningDuration = poisoningDuration;
+    }
+
+    @Override
+    public boolean doHurtTarget(@NotNull ServerLevel level, @NotNull Entity source) {
+
+        float damage = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        ItemStack itemstack = this.getWeaponItem();
+        DamageSource damageSource = Optional.ofNullable(itemstack.getItem().getDamageSource(this)).orElseGet(
+                ()-> this.damageSources().mobAttack(this)
+
+        );
+        damage = EnchantmentHelper.modifyDamage(level, itemstack, source, damageSource, damage);
+        damage += itemstack.getItem().getAttackDamageBonus(source, damage, damageSource);
+
+        if(trueDamageChecker != null){
+            var damageRef = new AtomicDouble(damage);
+            if(trueDamageChecker.apply(source, damageRef)){
+                damageSource = this.damageSources().source(DamageTypes.INDIRECT_MAGIC, this);
+            }
+            damage = damageRef.floatValue();
+        }
+
+        boolean hurtSuccess = source.hurtServer(level, damageSource, damage);
+        if (hurtSuccess) {
+            float knockbackStrength = this.getKnockback(source, damageSource);
+            if (knockbackStrength > 0.0F && source instanceof LivingEntity livingentity) {
+                livingentity.knockback(knockbackStrength * 0.5F, Mth.sin(this.getYRot() * (float) (Math.PI / 180.0)), -Mth.cos(this.getYRot() * (float) (Math.PI / 180.0)));
+                this.setDeltaMovement(this.getDeltaMovement().multiply(0.6, 1.0, 0.6));
+            }
+
+            if (source instanceof LivingEntity targetLiving) {
+                itemstack.hurtEnemy(targetLiving, this);
+
+                if(poisoningDuration > 0){
+                    targetLiving.addEffect(new MobEffectInstance(MobEffects.POISON, poisoningDuration), this);
+                }
+
+            }
+
+            EnchantmentHelper.doPostAttackEffects(level, source, damageSource);
+            this.setLastHurtMob(source);
+            this.playAttackSound();
+        }
+
+        return hurtSuccess;
+
     }
 
     @Nullable
