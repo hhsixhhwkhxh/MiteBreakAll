@@ -1,13 +1,9 @@
 package hhsixhhwkhxh.mite.entity.goal;
 
-import hhsixhhwkhxh.mite.entity.AbstractSpider;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.AbstractSpider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
-import net.minecraft.world.item.BowItem;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;

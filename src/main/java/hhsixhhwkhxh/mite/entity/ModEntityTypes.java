@@ -1,12 +1,21 @@
 package hhsixhhwkhxh.mite.entity;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
-import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
+import hhsixhhwkhxh.mite.entity.entities.animal.*;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.ConfusedCreeper;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.SmallCreeper;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.SnowCreeper;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.SplittingCreeper;
+import hhsixhhwkhxh.mite.entity.entities.monster.skeleton.MiteSkeleton;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.*;
+import hhsixhhwkhxh.mite.entity.entities.monster.zombie.BiomeZombie;
+import hhsixhhwkhxh.mite.entity.entities.projectile.ThrownCobweb;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.monster.Skeleton;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -47,7 +56,7 @@ public class ModEntityTypes {
 
     public static final Supplier<EntityType<BiomeZombie>> BIOME_ZOMBIE = ENTITY_TYPES.register(
             "biome_zombie",()->
-            EntityType.Builder.<BiomeZombie>of(BiomeZombie::new, MobCategory.MONSTER)
+            EntityType.Builder.of(BiomeZombie::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.95F)
                     .eyeHeight(1.74F)
                     .passengerAttachments(2.0125F)
@@ -109,6 +118,12 @@ public class ModEntityTypes {
             "phase_spider",
             ()->EntityType.Builder.of(PhaseSpider::new, MobCategory.MONSTER).sized(1.4F, 0.9F).eyeHeight(0.65F).passengerAttachments(0.765F).clientTrackingRange(8)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "phase_spider")))
+    );
+
+    public static final Supplier<EntityType<MiteSkeleton>> MITE_SKELETON = ENTITY_TYPES.register(
+            "mite_skeleton",
+            () ->EntityType.Builder.of(MiteSkeleton::new, MobCategory.MONSTER).sized(0.6F, 1.99F).eyeHeight(1.74F).ridingOffset(-0.7F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MiteBreakAll.MOD_ID, "mite_skeleton")))
     );
 
     public static void register(IEventBus eventBus){

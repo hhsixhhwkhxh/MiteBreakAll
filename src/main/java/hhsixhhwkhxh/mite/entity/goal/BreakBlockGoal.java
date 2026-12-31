@@ -1,7 +1,7 @@
 package hhsixhhwkhxh.mite.entity.goal;
 
 import hhsixhhwkhxh.mite.Utils;
-import hhsixhhwkhxh.mite.entity.BiomeZombie;
+import hhsixhhwkhxh.mite.entity.entities.monster.zombie.BiomeZombie;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BiomeTags;

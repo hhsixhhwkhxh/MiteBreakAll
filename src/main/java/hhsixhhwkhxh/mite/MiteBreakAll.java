@@ -1,6 +1,5 @@
 package hhsixhhwkhxh.mite;
 
-import cpw.mods.modlauncher.EnumerationHelper;
 import hhsixhhwkhxh.mite.accessor.PlayerMixinAccessor;
 import hhsixhhwkhxh.mite.custom.AnvilItemState;
 import hhsixhhwkhxh.mite.custom.PlayerWaterData;
@@ -8,8 +7,11 @@ import hhsixhhwkhxh.mite.datacomponent.ModDataComponents;
 import hhsixhhwkhxh.mite.datacomponent.Moisture;
 import hhsixhhwkhxh.mite.datacomponent.ReachBonus;
 import hhsixhhwkhxh.mite.entity.*;
-import hhsixhhwkhxh.mite.entity.model.*;
-import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
+import hhsixhhwkhxh.mite.entity.entities.animal.*;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.*;
+import hhsixhhwkhxh.mite.entity.entities.monster.skeleton.MiteSkeleton;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.*;
+import hhsixhhwkhxh.mite.entity.entities.monster.zombie.BiomeZombie;
 import hhsixhhwkhxh.mite.item.ModCreativeModeTabs;
 import hhsixhhwkhxh.mite.packet.ClientboundSetWaterLevelPacket;
 import hhsixhhwkhxh.mite.packet.ClientboundSetVitalStatMaxValuePacket;
@@ -23,10 +25,6 @@ import hhsixhhwkhxh.mite.blockentity.ModBlockEntities;
 import hhsixhhwkhxh.mite.item.ModItems;
 import hhsixhhwkhxh.mite.menu.ModMenuTypes;
 import hhsixhhwkhxh.mite.sound.ModSoundEvents;
-import net.minecraft.client.model.HumanoidArmorModel;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
@@ -37,9 +35,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
@@ -250,6 +246,7 @@ public class MiteBreakAll {
         event.put(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), BlackWidowSpider.createAttributes().build());
         event.put(ModEntityTypes.DEMON_SPIDER.get(), DemonSpider.createAttributes().build());
         event.put(ModEntityTypes.PHASE_SPIDER.get(), PhaseSpider.createAttributes().build());
+        event.put(ModEntityTypes.MITE_SKELETON.get(), MiteSkeleton.createAttributes().build());
     }
 
     @SubscribeEvent

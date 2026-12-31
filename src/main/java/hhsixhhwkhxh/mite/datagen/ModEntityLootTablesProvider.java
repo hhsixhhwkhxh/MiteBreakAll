@@ -270,6 +270,8 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
         addSpiderLoot(ModEntityTypes.BLACK_WIDOW_SPIDER.get());
         addSpiderLoot(ModEntityTypes.DEMON_SPIDER.get());
         addSpiderLoot(ModEntityTypes.PHASE_SPIDER.get());
+
+        addSkeletonLoot(ModEntityTypes.MITE_SKELETON.get());
     }
 
     private void addVanillaCreeperLoot(EntityType<?> entityType, HolderGetter<EntityType<?>> holdergetter){
@@ -310,6 +312,31 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
                                                         .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
                                         )
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                        )
+        );
+    }
+
+    private void addSkeletonLoot(EntityType<?> entityType){
+        this.add(
+                entityType,
+                LootTable.lootTable()
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(Items.ARROW)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
+                        )
+                        .withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootItem.lootTableItem(Items.BONE)
+                                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.0F, 2.0F)))
+                                                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0.0F, 1.0F)))
+                                        )
                         )
         );
     }

@@ -369,5 +369,7 @@ public class ModEnUsLangProvider extends LanguageProvider {
         add(ModItems.PHASE_SPIDER_SPAWN_EGG.get(), "Phase Spider Spawn Egg");
 
         add("entity.mite_break_all.phase_spider.dodge_charge", "DodgeCharge: %d/%d");
+
+        add(ModEntityTypes.MITE_SKELETON.get(), "Skeleton");
     }
 }

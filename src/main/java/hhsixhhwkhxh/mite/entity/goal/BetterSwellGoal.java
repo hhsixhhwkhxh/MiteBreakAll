@@ -1,11 +1,10 @@
 package hhsixhhwkhxh.mite.entity.goal;
 
-import hhsixhhwkhxh.mite.entity.AbstractCreeper;
+import hhsixhhwkhxh.mite.entity.entities.monster.creeper.AbstractCreeper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 
 import javax.annotation.Nullable;
-import java.util.EnumSet;
 
 public class BetterSwellGoal extends Goal {
     private final AbstractCreeper creeper;

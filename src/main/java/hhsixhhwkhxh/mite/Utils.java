@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -248,13 +249,17 @@ public final class Utils {
         return (difficulty.equals(Difficulty.HARD) || difficulty.equals(Difficulty.NORMAL));
     }
 
-    public static boolean inUnderground(Level level){
+    public static boolean isDimensionUnderground(Level level){
         //TODO 添加地下世界维度
         //level.dimension().equals(Level.NETHER);
         return false;
     }
 
-    public static boolean inOverworld(Level level){
+    public static boolean isOnSurface(Entity entity) {
+        return entity.getY() > 50;
+    }
+
+    public static boolean isDimensionOverworld(Level level){
         return level.dimension().equals(Level.OVERWORLD);
     }
 

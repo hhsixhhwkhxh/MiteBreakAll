@@ -369,5 +369,7 @@ public class ModZhCnLangProvider extends LanguageProvider {
         add(ModItems.PHASE_SPIDER_SPAWN_EGG.get(), "相位蜘蛛刷怪蛋");
 
         add("entity.mite_break_all.phase_spider.dodge_charge", "闪避次数: %d/%d");
+
+        add(ModEntityTypes.MITE_SKELETON.get(), "骷髅");
     }
 }

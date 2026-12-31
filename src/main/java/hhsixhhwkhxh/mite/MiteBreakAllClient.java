@@ -3,8 +3,14 @@ package hhsixhhwkhxh.mite;
 import hhsixhhwkhxh.mite.datacomponent.DeprecatedMarker;
 import hhsixhhwkhxh.mite.datacomponent.ModDataComponents;
 import hhsixhhwkhxh.mite.entity.ModEntityTypes;
-import hhsixhhwkhxh.mite.entity.projectile.ThrownCobweb;
-import hhsixhhwkhxh.mite.entity.renderer.*;
+import hhsixhhwkhxh.mite.entity.renderer.animal.*;
+import hhsixhhwkhxh.mite.entity.renderer.monster.creeper.ConfusedCreeperRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.monster.creeper.SmallCreeperRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.monster.creeper.SnowCreeperRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.monster.creeper.SplittingCreeperRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.monster.skeleton.MiteSkeletonRenderer;
+import hhsixhhwkhxh.mite.entity.renderer.monster.spider.*;
+import hhsixhhwkhxh.mite.entity.renderer.monster.zombie.BiomeZombieRenderer;
 import hhsixhhwkhxh.mite.packet.ModClientPayloadHandler;
 import hhsixhhwkhxh.mite.packet.ClientboundSetVitalStatMaxValuePacket;
 import hhsixhhwkhxh.mite.packet.ClientboundSetWaterLevelPacket;
@@ -94,6 +100,7 @@ public class MiteBreakAllClient {
         event.registerEntityRenderer(ModEntityTypes.BLACK_WIDOW_SPIDER.get(), BlackWidowSpiderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.DEMON_SPIDER.get(), DemonSpiderRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.PHASE_SPIDER.get(), PhaseSpiderRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.MITE_SKELETON.get(), MiteSkeletonRenderer::new);
     }
 
 }

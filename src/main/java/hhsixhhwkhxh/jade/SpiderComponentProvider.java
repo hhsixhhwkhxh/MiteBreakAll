@@ -1,7 +1,7 @@
 package hhsixhhwkhxh.jade;
 
-import hhsixhhwkhxh.mite.entity.AbstractSpider;
-import hhsixhhwkhxh.mite.entity.PhaseSpider;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.AbstractSpider;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.PhaseSpider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

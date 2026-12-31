@@ -1,7 +1,7 @@
 package hhsixhhwkhxh.jade;
 
 import hhsixhhwkhxh.mite.MiteBreakAll;
-import hhsixhhwkhxh.mite.entity.AbstractSpider;
+import hhsixhhwkhxh.mite.entity.entities.monster.spider.AbstractSpider;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaCommonRegistration;

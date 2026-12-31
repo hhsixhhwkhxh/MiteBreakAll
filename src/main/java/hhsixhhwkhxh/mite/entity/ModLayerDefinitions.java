@@ -1,10 +1,8 @@
 package hhsixhhwkhxh.mite.entity;
 
+import hhsixhhwkhxh.mite.entity.entities.monster.skeleton.MiteSkeleton;
 import hhsixhhwkhxh.mite.entity.model.*;
-import net.minecraft.client.model.CreeperModel;
-import net.minecraft.client.model.HumanoidArmorModel;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.SpiderModel;
+import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.world.entity.monster.Creeper;
@@ -67,10 +65,10 @@ public class ModLayerDefinitions {
         );
 
         LayerDefinition zombieDefinition = LayerDefinition.create(HumanoidModel.createMesh(CubeDeformation.NONE, 0.0F), 64, 64);
-        //LayerDefinition zombieOuterDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(new CubeDeformation(1.02F)), 64, 32);
-        LayerDefinition zombieOuterDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(OUTER_ARMOR_DEFORMATION), 64, 32);
 
-        LayerDefinition zombieInnerDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(INNER_ARMOR_DEFORMATION), 64, 32);
+        LayerDefinition humanoidOuterDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(OUTER_ARMOR_DEFORMATION), 64, 32);
+
+        LayerDefinition humanoidInnerDefinition = LayerDefinition.create(HumanoidArmorModel.createBodyLayer(INNER_ARMOR_DEFORMATION), 64, 32);
 
 
         event.registerLayerDefinition(
@@ -80,12 +78,12 @@ public class ModLayerDefinitions {
 
         event.registerLayerDefinition(
                 ModModelLayers.BIOME_ZOMBIE_INNER_ARMOR,
-                ()->zombieInnerDefinition
+                ()->humanoidInnerDefinition
         );
 
         event.registerLayerDefinition(
                 ModModelLayers.BIOME_ZOMBIE_OUTER_ARMOR,
-                ()->zombieOuterDefinition
+                ()->humanoidOuterDefinition
         );
 
         event.registerLayerDefinition(
@@ -95,12 +93,12 @@ public class ModLayerDefinitions {
 
         event.registerLayerDefinition(
                 ModModelLayers.BIOME_ZOMBIE_BABY_INNER_ARMOR,
-                ()->zombieInnerDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
+                ()->humanoidInnerDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
         );
 
         event.registerLayerDefinition(
                 ModModelLayers.BIOME_ZOMBIE_BABY_OUTER_ARMOR,
-                ()->zombieOuterDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
+                ()->humanoidOuterDefinition.apply(HumanoidModel.BABY_TRANSFORMER)
         );
 
         event.registerLayerDefinition(
@@ -146,6 +144,21 @@ public class ModLayerDefinitions {
         event.registerLayerDefinition(
                 ModModelLayers.PHASE_SPIDER,
                 SpiderModel::createSpiderBodyLayer
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.MITE_SKELETON,
+                SkeletonModel::createBodyLayer
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.MITE_SKELETON_INNER_ARMOR,
+                ()->humanoidInnerDefinition
+        );
+
+        event.registerLayerDefinition(
+                ModModelLayers.MITE_SKELETON_OUTER_ARMOR,
+                ()->humanoidOuterDefinition
         );
     }
 }
